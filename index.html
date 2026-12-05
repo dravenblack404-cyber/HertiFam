@@ -28,6 +28,15 @@
               800: '#0b1e33',
               900: '#071424',
             }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
+            'elevated': '0 16px 36px -12px rgba(15, 23, 42, 0.14), 0 6px 16px -6px rgba(15, 23, 42, 0.06)',
+            'glow-blue': '0 12px 28px -8px rgba(37, 99, 235, 0.35)',
+            'glow-orange': '0 12px 28px -8px rgba(234, 88, 12, 0.35)',
+            'glow-emerald': '0 12px 28px -8px rgba(5, 150, 105, 0.35)',
+            'glow-amber': '0 12px 28px -8px rgba(217, 119, 6, 0.35)',
+            'glow-navy': '0 12px 28px -8px rgba(15, 23, 42, 0.35)',
           }
         }
       }
@@ -41,17 +50,38 @@
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(59, 130, 246, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 100% 10%, rgba(16, 185, 129, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       color: #0f172a;
       -webkit-font-smoothing: antialiased;
     }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .card-lift {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+    }
+
     .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    input[type="range"] { accent-color: #0f172a; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+
+    input[type="range"] {
+      accent-color: #0f172a;
+    }
 
     @media print {
-      body { background-color: #ffffff !important; font-size: 11px !important; }
+      body { background: #ffffff !important; font-size: 11px !important; }
       .no-print { display: none !important; }
       .print-break-inside-avoid { break-inside: avoid; }
       .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
@@ -59,25 +89,29 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+<body class="min-h-screen flex flex-col text-slate-900">
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+  <!-- ==================== HERO HEADER (GRADIENT + DEPTH) ==================== -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-navy-900 via-navy-800 to-indigo-950 text-white shadow-elevated">
+    <!-- Subtle decorative glow orbs -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-navy-800 text-xs font-semibold tracking-wide mb-2">
-            <i data-lucide="home" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-emerald-300 text-xs font-semibold tracking-wide mb-2.5 shadow-sm">
+            <i data-lucide="home" class="w-3.5 h-3.5 text-emerald-400"></i>
             <span>Herti Family • Laporan Simulasi KPA & ROI Skyhouse Alam Sutera</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-800 tracking-tight">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
             Simulasi KPA Multi-Bank & Potensi Return
           </h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            Validasi ketat skema resmi <strong>BRI, BNI, BSI, & Maybank</strong> dengan batas tenor <strong>maksimal 15 tahun</strong> sesuai ketentuan apartemen (mengacu PADG BI No. 30/2025).
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+            Validasi ketat skema resmi <strong class="text-white">BRI, BNI, BSI, & Maybank</strong> dengan batas tenor <strong class="text-emerald-300">maksimal 15 tahun</strong> sesuai ketentuan apartemen (mengacu PADG BI No. 30/2025).
           </p>
         </div>
 
@@ -85,7 +119,7 @@
           <button
             onclick="window.print()"
             type="button"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-sm font-bold shadow-glow-emerald transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
           >
             <i data-lucide="printer" class="w-4 h-4"></i>
             <span>Cetak / Simpan PDF</span>
@@ -96,95 +130,95 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- 1. PANEL KONTROL UTAMA -->
-    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5 no-print">
+    <section class="glass-card border border-white/80 ring-1 ring-slate-200/80 rounded-2xl shadow-soft p-5 sm:p-6 space-y-5 no-print">
 
       <!-- Baris 1: Pilih Unit & Pilih DP -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Unit -->
         <div class="lg:col-span-7">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
             1. Pilih Unit Penawaran
           </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button type="button" data-unit="studio" class="unit-btn text-left p-3.5 rounded-xl border-2 transition cursor-pointer">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <button type="button" data-unit="studio" class="unit-btn card-lift text-left p-4 rounded-2xl border-2 transition-all cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wide">Opsi 1 • Unit Studio</span>
-                <span class="unit-check w-4 h-4 rounded-full flex items-center justify-center"></span>
+                <span class="unit-check w-5 h-5 rounded-full flex items-center justify-center"></span>
               </div>
-              <div class="text-base font-extrabold mt-1">KPA Rp 473.083.000</div>
-              <div class="text-xs opacity-75 mt-0.5">Cash Rp 426.201.000 • UM Brosur Rp 47,31 Jt</div>
+              <div class="text-lg font-extrabold mt-1.5">KPA Rp 473.083.000</div>
+              <div class="text-xs opacity-80 mt-0.5">Cash Rp 426.201.000 • UM Brosur Rp 47,31 Jt</div>
             </button>
 
-            <button type="button" data-unit="2br" class="unit-btn text-left p-3.5 rounded-xl border-2 transition cursor-pointer">
+            <button type="button" data-unit="2br" class="unit-btn card-lift text-left p-4 rounded-2xl border-2 transition-all cursor-pointer">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-bold uppercase tracking-wide">Opsi 2 • Unit 2BR (2 Bedroom)</span>
-                <span class="unit-check w-4 h-4 rounded-full flex items-center justify-center"></span>
+                <span class="unit-check w-5 h-5 rounded-full flex items-center justify-center"></span>
               </div>
-              <div class="text-base font-extrabold mt-1">KPA Rp 877.100.000</div>
-              <div class="text-xs opacity-75 mt-0.5">Cash Rp 790.180.000 • UM Brosur Rp 87,70 Jt</div>
+              <div class="text-lg font-extrabold mt-1.5">KPA Rp 877.100.000</div>
+              <div class="text-xs opacity-80 mt-0.5">Cash Rp 790.180.000 • UM Brosur Rp 87,70 Jt</div>
             </button>
           </div>
         </div>
 
         <!-- DP -->
         <div class="lg:col-span-5">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-2.5">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
               2. Uang Muka (DP) • LTV BI s.d. 100%
             </label>
-            <span class="text-[11px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded-md" id="dp-plafon-preview">Plafon: Rp 0</span>
+            <span class="text-[11px] font-bold text-indigo-800 bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200/80 px-2.5 py-0.5 rounded-full" id="dp-plafon-preview">Plafon: Rp 0</span>
           </div>
-          <div class="grid grid-cols-5 gap-1.5 bg-slate-100 p-1 rounded-xl">
-            <button type="button" data-dp="brochure" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">Brosur</button>
-            <button type="button" data-dp="0" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">0%</button>
-            <button type="button" data-dp="5" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">5%</button>
-            <button type="button" data-dp="10" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">10%</button>
-            <button type="button" data-dp="20" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">20%</button>
+          <div class="grid grid-cols-5 gap-1.5 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/70">
+            <button type="button" data-dp="brochure" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">Brosur</button>
+            <button type="button" data-dp="0" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">0%</button>
+            <button type="button" data-dp="5" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">5%</button>
+            <button type="button" data-dp="10" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">10%</button>
+            <button type="button" data-dp="20" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition-all cursor-pointer">20%</button>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1.5" id="dp-helper-text"></p>
+          <p class="text-[11px] text-slate-500 mt-2 leading-relaxed" id="dp-helper-text"></p>
         </div>
       </div>
 
       <!-- Baris 2: Pilih Bank -->
-      <div class="pt-4 border-t border-slate-100">
-        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+      <div class="pt-4 border-t border-slate-200/70">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
           3. Pilih Bank atau Mode Komparasi
         </label>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          <button type="button" data-bank="bri" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <button type="button" data-bank="bri" class="bank-btn card-lift p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <div class="font-extrabold text-sm">BRI</div>
-            <div class="text-[11px] opacity-80">KPP Exclusive • Maks 15 Thn</div>
+            <div class="text-[11px] opacity-85 mt-0.5">KPP Exclusive • Maks 15 Thn</div>
           </button>
-          <button type="button" data-bank="bni" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+          <button type="button" data-bank="bni" class="bank-btn card-lift p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <div class="font-extrabold text-sm">BNI</div>
-            <div class="text-[11px] opacity-80">BNI Griya • Maks 15 Thn</div>
+            <div class="text-[11px] opacity-85 mt-0.5">BNI Griya • Maks 15 Thn</div>
           </button>
-          <button type="button" data-bank="bsi" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+          <button type="button" data-bank="bsi" class="bank-btn card-lift p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <div class="font-extrabold text-sm">BSI</div>
-            <div class="text-[11px] opacity-80">Syariah • 0% Provisi</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Syariah • 0% Provisi</div>
           </button>
-          <button type="button" data-bank="maybank" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+          <button type="button" data-bank="maybank" class="bank-btn card-lift p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <div class="font-extrabold text-sm">Maybank</div>
-            <div class="text-[11px] opacity-80">Akubisa & Bebas Bunga</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Akubisa & Bebas Bunga</div>
           </button>
-          <button type="button" data-bank="compare" class="bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 text-left transition cursor-pointer">
+          <button type="button" data-bank="compare" class="bank-btn card-lift col-span-2 sm:col-span-1 p-3.5 rounded-2xl border-2 text-left transition-all cursor-pointer">
             <div class="font-extrabold text-sm flex items-center gap-1.5">
               <i data-lucide="columns-3" class="w-4 h-4"></i>
               <span>Bandingkan</span>
             </div>
-            <div class="text-[11px] opacity-80">Head-to-Head 4 Bank</div>
+            <div class="text-[11px] opacity-85 mt-0.5">Head-to-Head 4 Bank</div>
           </button>
         </div>
       </div>
 
       <!-- Baris 3: Skema Bank & Tenor dengan Validasi Ketat (Maks 15 Tahun) -->
-      <div class="pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="pt-4 border-t border-slate-200/70 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <!-- Sub-Skema Bank -->
         <div class="lg:col-span-6" id="bank-subscheme-wrapper">
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
             4. Skema & Parameter Bank
           </label>
           <div id="bank-subscheme-controls" class="space-y-3"></div>
@@ -192,20 +226,20 @@
 
         <!-- Tenor -->
         <div class="lg:col-span-6">
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-2.5">
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
               5. Jangka Waktu (Tenor) • Maks. 15 Thn
             </label>
-            <span class="text-[11px] font-semibold text-slate-500" id="tenor-range-badge">Valid: 5–15 Thn</span>
+            <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200" id="tenor-range-badge">Valid: 5–15 Thn</span>
           </div>
-          <div class="grid grid-cols-3 gap-2.5" id="tenor-selector">
-            <button type="button" data-tenor="5" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
-            <button type="button" data-tenor="10" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
-            <button type="button" data-tenor="15" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
+          <div class="grid grid-cols-3 gap-3" id="tenor-selector">
+            <button type="button" data-tenor="5" class="tenor-btn py-3 px-2 rounded-xl border text-center transition-all"></button>
+            <button type="button" data-tenor="10" class="tenor-btn py-3 px-2 rounded-xl border text-center transition-all"></button>
+            <button type="button" data-tenor="15" class="tenor-btn py-3 px-2 rounded-xl border text-center transition-all"></button>
           </div>
 
           <!-- KOTAK TIMELINE BUNGA & KETERANGAN SKEMA -->
-          <div id="timeline-info-box" class="mt-3 rounded-xl border p-3.5 text-xs space-y-1.5"></div>
+          <div id="timeline-info-box" class="mt-3.5 rounded-xl border p-3.5 text-xs space-y-1.5 shadow-sm"></div>
         </div>
       </div>
     </section>
@@ -216,58 +250,90 @@
     <!-- ==================== VIEW A: SIMULASI SINGLE BANK ==================== -->
     <div id="single-bank-view" class="space-y-6">
 
-      <!-- 2. KARTU RINGKASAN UTAMA (5 KARTU) -->
-      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-        <div class="bg-white rounded-2xl border-2 p-4 shadow-sm print-shadow-none print-break-inside-avoid" id="kpi-card-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cicilan Bulan 1</div>
-          <div class="text-xl font-extrabold mt-1.5" id="kpi-yr1">Rp 0</div>
-          <p class="text-[11px] text-slate-500 mt-1" id="kpi-yr1-sub"></p>
+      <!-- 2. KARTU RINGKASAN UTAMA (5 KARTU DENGAN GRADASI & DEPTH) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Card 1: Dynamic Bank Gradient -->
+        <div class="card-lift rounded-2xl p-4 sm:p-5 text-white relative overflow-hidden print-shadow-none print-break-inside-avoid" id="kpi-card-1">
+          <div class="pointer-events-none absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/15 blur-xl"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-white/85">Cicilan Bulan 1</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-white/80"></i>
+          </div>
+          <div class="text-xl sm:text-2xl font-extrabold mt-2 text-white" id="kpi-yr1">Rp 0</div>
+          <p class="text-[11px] text-white/85 mt-1.5 font-medium" id="kpi-yr1-sub"></p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cicilan Puncak / Bln</div>
-          <div class="text-xl font-extrabold text-navy-800 mt-1.5" id="kpi-peak">Rp 0</div>
-          <p class="text-[11px] text-slate-500 mt-1" id="kpi-peak-sub"></p>
+        <!-- Card 2 -->
+        <div class="card-lift glass-card rounded-2xl border border-slate-200/80 border-t-4 border-t-indigo-500 p-4 sm:p-5 shadow-soft print-shadow-none print-break-inside-avoid">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cicilan Puncak / Bln</span>
+            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-xl font-extrabold text-navy-800 mt-2" id="kpi-peak">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1.5" id="kpi-peak-sub"></p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dana Awal Disiapkan</div>
-          <div class="text-xl font-extrabold text-slate-900 mt-1.5" id="kpi-upfront">Rp 0</div>
-          <p class="text-[11px] text-slate-500 mt-1" id="kpi-upfront-sub"></p>
+        <!-- Card 3 -->
+        <div class="card-lift glass-card rounded-2xl border border-slate-200/80 border-t-4 border-t-emerald-500 p-4 sm:p-5 shadow-soft print-shadow-none print-break-inside-avoid">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dana Awal Disiapkan</span>
+            <span class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i data-lucide="banknote" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-xl font-extrabold text-slate-900 mt-2" id="kpi-upfront">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1.5" id="kpi-upfront-sub"></p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Bunga KPA</div>
-          <div class="text-xl font-extrabold text-rose-600 mt-1.5" id="kpi-total-interest">Rp 0</div>
-          <p class="text-[11px] text-slate-500 mt-1" id="kpi-interest-sub"></p>
+        <!-- Card 4 -->
+        <div class="card-lift glass-card rounded-2xl border border-slate-200/80 border-t-4 border-t-rose-500 p-4 sm:p-5 shadow-soft print-shadow-none print-break-inside-avoid">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Bunga KPA</span>
+            <span class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i data-lucide="percent" class="w-4 h-4"></i></span>
+          </div>
+          <div class="text-xl font-extrabold text-rose-600 mt-2" id="kpi-total-interest">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1.5" id="kpi-interest-sub"></p>
         </div>
 
-        <div class="bg-navy-800 text-white rounded-2xl border border-navy-700 p-4 shadow-sm print-shadow-none print-break-inside-avoid sm:col-span-2 lg:col-span-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Pengeluaran</div>
-          <div class="text-xl font-extrabold text-white mt-1.5" id="kpi-grand-total">Rp 0</div>
-          <p class="text-[11px] text-emerald-300 mt-1" id="kpi-vs-cash"></p>
+        <!-- Card 5: Dark Executive Gradient -->
+        <div class="card-lift relative overflow-hidden bg-gradient-to-br from-slate-900 via-navy-800 to-indigo-950 text-white rounded-2xl border border-indigo-900/60 p-4 sm:p-5 shadow-glow-navy print-shadow-none print-break-inside-avoid sm:col-span-2 lg:col-span-1">
+          <div class="pointer-events-none absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-400/20 blur-xl"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Pengeluaran</span>
+            <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="text-xl font-extrabold text-white mt-2" id="kpi-grand-total">Rp 0</div>
+          <p class="text-[11px] text-emerald-300 mt-1.5 font-medium" id="kpi-vs-cash"></p>
         </div>
       </section>
 
       <!-- BANNER KHUSUS (Bebas Bunga / Akubisa) -->
-      <div id="special-highlight-banner" class="hidden rounded-2xl p-4 border print-break-inside-avoid"></div>
+      <div id="special-highlight-banner" class="hidden rounded-2xl p-4 border shadow-soft print-break-inside-avoid"></div>
 
       <!-- 3. VISUALISASI 2 GRAFIK -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-inside-avoid">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none">
-          <div class="mb-4">
-            <h3 class="text-base font-bold text-navy-800">Tren Pengeluaran Cicilan per Tahun</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Menunjukkan lonjakan cicilan saat berganti tier bunga atau masuk Counter Rate / Floating.</p>
+        <div class="lg:col-span-7 glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 p-5 shadow-soft print-shadow-none">
+          <div class="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-navy-800">Tren Pengeluaran Cicilan per Tahun</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Menunjukkan lonjakan cicilan saat berganti tier bunga atau masuk Counter Rate / Floating.</p>
+            </div>
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+            </span>
           </div>
           <div class="relative h-72 sm:h-80 w-full">
             <canvas id="monthlyChart"></canvas>
           </div>
         </div>
 
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none">
-          <div class="mb-4">
-            <h3 class="text-base font-bold text-navy-800">Komposisi Total Pengeluaran</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Perbandingan Harga Cash vs KPA (Uang Muka & Biaya Bank, Pokok, & Total Bunga).</p>
+        <div class="lg:col-span-5 glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 p-5 shadow-soft print-shadow-none">
+          <div class="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-navy-800">Komposisi Total Pengeluaran</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Perbandingan Harga Cash vs KPA (Uang Muka & Biaya Bank, Pokok, & Total Bunga).</p>
+            </div>
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            </span>
           </div>
           <div class="relative h-72 sm:h-80 w-full">
             <canvas id="totalCostChart"></canvas>
@@ -277,18 +343,22 @@
 
       <!-- 4. RINCIAN BIAYA AWAL & REGULASI BANK -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-inside-avoid">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none space-y-4">
-          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2">
-            <i data-lucide="receipt" class="w-4 h-4 text-slate-600"></i>
+        <div class="lg:col-span-5 glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 p-5 shadow-soft print-shadow-none space-y-4">
+          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="receipt" class="w-4 h-4"></i>
+            </span>
             <span>Rincian Dana Awal & Biaya Bank</span>
           </h3>
-          <div class="space-y-2 text-xs sm:text-sm" id="fee-breakdown-list"></div>
-          <div class="pt-3 border-t border-slate-200 text-xs text-slate-500" id="brochure-ref-box"></div>
+          <div class="space-y-2.5 text-xs sm:text-sm" id="fee-breakdown-list"></div>
+          <div class="pt-3 border-t border-slate-200/80 text-xs text-slate-500 bg-slate-50/80 rounded-xl p-3" id="brochure-ref-box"></div>
         </div>
 
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none space-y-4">
-          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-slate-600"></i>
+        <div class="lg:col-span-7 glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 p-5 shadow-soft print-shadow-none space-y-4">
+          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-navy-700 to-indigo-700 text-white flex items-center justify-center shadow-sm">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </span>
             <span id="reg-bank-title">Ketentuan & Regulasi Bank</span>
           </h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm" id="reg-bank-grid"></div>
@@ -296,29 +366,31 @@
       </section>
 
       <!-- 5. TABEL AMORTISASI -->
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
-        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <section class="glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 shadow-soft overflow-hidden print-shadow-none">
+        <div class="p-5 border-b border-slate-200/80 bg-gradient-to-r from-slate-50 via-white to-indigo-50/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-navy-800 flex items-center gap-2">
-              <i data-lucide="table-2" class="w-5 h-5 text-slate-600"></i>
+            <h2 class="text-base sm:text-lg font-bold text-navy-800 flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-slate-800 to-navy-800 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+              </span>
               <span>Tabel Amortisasi Pinjaman</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Anuitas (PMT) dihitung ulang otomatis setiap pergantian tier bunga.</p>
+            <p class="text-xs text-slate-500 mt-1">Anuitas (PMT) dihitung ulang otomatis setiap pergantian tier bunga.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/70">
               <button type="button" id="btn-table-yearly" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan per Tahun</button>
               <button type="button" id="btn-table-monthly" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Detail per Bulan</button>
             </div>
-            <select id="year-filter" class="hidden px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer"></select>
+            <select id="year-filter" class="hidden px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 shadow-sm cursor-pointer"></select>
           </div>
         </div>
 
         <div class="overflow-x-auto custom-scrollbar max-h-[440px]">
           <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
-              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500" id="amort-thead-row"></tr>
+            <thead class="bg-slate-100/90 backdrop-blur-sm sticky top-0 z-10 border-b border-slate-200">
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-600" id="amort-thead-row"></tr>
             </thead>
             <tbody id="amortization-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
           </table>
@@ -328,9 +400,9 @@
 
     <!-- ==================== VIEW B: TAB BANDINGKAN 4 BANK ==================== -->
     <div id="compare-banks-view" class="hidden space-y-6">
-      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
-        <div class="p-5 border-b border-slate-200 bg-navy-800 text-white">
-          <h2 class="text-lg font-bold flex items-center gap-2">
+      <section class="glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 shadow-soft overflow-hidden print-shadow-none">
+        <div class="p-5 sm:p-6 border-b border-slate-200 bg-gradient-to-r from-navy-900 via-navy-800 to-indigo-900 text-white">
+          <h2 class="text-lg font-extrabold flex items-center gap-2">
             <i data-lucide="columns-3" class="w-5 h-5 text-emerald-400"></i>
             <span>Komparasi Head-to-Head 4 Bank</span>
           </h2>
@@ -339,7 +411,7 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+            <thead class="bg-slate-100/80 border-b border-slate-200 text-slate-600">
               <tr>
                 <th class="py-3.5 px-4 font-bold">Bank & Skema Representatif</th>
                 <th class="py-3.5 px-4 text-right font-bold">Cicilan Awal / Bln</th>
@@ -352,12 +424,12 @@
             <tbody id="compare-4banks-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-        <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
+        <div class="p-4 bg-slate-50/90 border-t border-slate-200 text-xs text-slate-500">
           * Tenor KPA dibatasi <strong>maksimal 15 tahun</strong> sesuai ketentuan pihak apartemen Skyhouse Alam Sutera.
         </div>
       </section>
 
-      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none print-break-inside-avoid">
+      <section class="glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 p-5 shadow-soft print-shadow-none print-break-inside-avoid">
         <div class="mb-4">
           <h3 class="text-base font-bold text-navy-800">Grafik Tren Cicilan Bulanan: BRI vs BNI vs BSI vs Maybank</h3>
           <p class="text-xs text-slate-500 mt-0.5">Membandingkan beban angsuran per tahun pada tenor terpilih.</p>
@@ -368,36 +440,39 @@
       </section>
     </div>
 
-    <!-- ==================== SECTION BARU: SIMULASI POTENSI RETURN (ROI 8%) & PERBANDINGAN INVESTASI ==================== -->
-    <section id="roi-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none print-break-inside-avoid">
+    <!-- ==================== SECTION ROI & PERBANDINGAN INVESTASI (RICH GRADIENT) ==================== -->
+    <section id="roi-section" class="glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 shadow-elevated overflow-hidden print-shadow-none print-break-inside-avoid">
       <!-- Header Section ROI -->
-      <div class="p-5 sm:p-6 border-b border-slate-200 bg-gradient-to-r from-emerald-900 to-navy-800 text-white">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="relative overflow-hidden p-5 sm:p-6 border-b border-emerald-900/20 bg-gradient-to-br from-emerald-800 via-teal-800 to-navy-900 text-white">
+        <div class="pointer-events-none absolute -right-16 -top-16 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-cyan-400/15 blur-3xl"></div>
+
+        <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div>
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-2">
-              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-emerald-200 text-[11px] font-bold uppercase tracking-wider mb-2.5">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-300"></i>
               <span>Gambaran Hasil Investasi untuk Keluarga</span>
             </div>
             <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
               Simulasi Potensi Return Sewa (Klaim ROI ~8%) & Perbandingan Alternatif
             </h2>
-            <p class="text-xs sm:text-sm text-slate-200 mt-1" id="roi-header-subtitle">
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-1" id="roi-header-subtitle">
               Menggambarkan uang sewa yang masuk tiap bulan/tahun jika unit disewakan, dibandingkan dengan Deposito, SBN Ritel, & Emas.
             </p>
           </div>
 
           <!-- Kontrol ROI Interaktif -->
-          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 w-full lg:w-80 space-y-2.5 no-print">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 w-full lg:w-80 space-y-2.5 shadow-lg no-print">
             <div class="flex items-center justify-between text-xs font-bold">
               <span>Asumsi ROI Sewa / Tahun</span>
-              <span class="px-2 py-0.5 rounded bg-emerald-500 text-white" id="roi-slider-badge">8,0%</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 text-navy-900 font-extrabold shadow-sm" id="roi-slider-badge">8,0%</span>
             </div>
             <input type="range" id="ctrl-roi-rate" min="4" max="10" step="0.5" value="8" class="w-full accent-emerald-400 cursor-pointer" />
             <div class="flex items-center justify-between gap-2 pt-1">
-              <button type="button" id="btn-roi-gross" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition cursor-pointer">
+              <button type="button" id="btn-roi-gross" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer">
                 Kotor (Klaim Brosur)
               </button>
-              <button type="button" id="btn-roi-net" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition cursor-pointer">
+              <button type="button" id="btn-roi-net" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition-all cursor-pointer">
                 Bersih (-20% Biaya)
               </button>
             </div>
@@ -407,35 +482,36 @@
 
       <div class="p-5 sm:p-6 space-y-6">
         <!-- 4 Kartu Ringkasan Return -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 p-4">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Potensi Uang Sewa / Bulan</div>
-            <div class="text-2xl font-extrabold text-emerald-700 mt-1.5" id="roi-monthly-income">Rp 0</div>
-            <p class="text-[11px] text-emerald-900/75 mt-1" id="roi-monthly-sub"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-lift relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-4 sm:p-5 shadow-glow-emerald">
+            <div class="pointer-events-none absolute -right-5 -top-5 w-20 h-20 rounded-full bg-white/15 blur-lg"></div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Potensi Uang Sewa / Bulan</div>
+            <div class="text-2xl font-extrabold text-white mt-1.5" id="roi-monthly-income">Rp 0</div>
+            <p class="text-[11px] text-emerald-100/90 mt-1.5" id="roi-monthly-sub"></p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div class="card-lift rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-4 sm:p-5 shadow-soft">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Potensi Uang Sewa / Tahun</div>
             <div class="text-2xl font-extrabold text-navy-800 mt-1.5" id="roi-yearly-income">Rp 0</div>
-            <p class="text-[11px] text-slate-500 mt-1" id="roi-yearly-sub"></p>
+            <p class="text-[11px] text-slate-500 mt-1.5" id="roi-yearly-sub"></p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+          <div class="card-lift rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-indigo-50/40 p-4 sm:p-5 shadow-soft">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estimasi Balik Modal (Cash)</div>
-            <div class="text-2xl font-extrabold text-navy-800 mt-1.5" id="roi-payback">0 Tahun</div>
-            <p class="text-[11px] text-slate-500 mt-1">Hanya dari uang sewa (belum termasuk kenaikan harga unit).</p>
+            <div class="text-2xl font-extrabold text-indigo-800 mt-1.5" id="roi-payback">0 Tahun</div>
+            <p class="text-[11px] text-slate-500 mt-1.5">Hanya dari uang sewa (belum termasuk kenaikan harga unit).</p>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" id="roi-cashflow-card">
+          <div class="card-lift rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-rose-50/40 p-4 sm:p-5 shadow-soft" id="roi-cashflow-card">
             <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jika KPA: Sisa Nombok / Bln</div>
             <div class="text-2xl font-extrabold mt-1.5" id="roi-nombok">Rp 0</div>
-            <p class="text-[11px] text-slate-500 mt-1" id="roi-nombok-sub"></p>
+            <p class="text-[11px] text-slate-500 mt-1.5" id="roi-nombok-sub"></p>
           </div>
         </div>
 
-        <!-- Penjelasan Bahasa Keluarga (Analogi Mudah Dimengerti) -->
-        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+        <!-- Penjelasan Bahasa Keluarga -->
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-50/80 via-teal-50/50 to-blue-50/60 border border-emerald-200/70 p-4 sm:p-5 flex items-start gap-3.5 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
             <i data-lucide="lightbulb" class="w-5 h-5"></i>
           </div>
           <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5" id="roi-family-story"></div>
@@ -444,7 +520,7 @@
         <!-- Perbandingan Mudah Dimengerti: Grafik + Tabel -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <!-- Grafik Perbandingan Pendapatan Bulanan -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col">
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-soft flex flex-col">
             <div class="mb-3">
               <h3 class="text-sm sm:text-base font-bold text-navy-800">Uang Masuk per Bulan (Modal Sama)</h3>
               <p class="text-xs text-slate-500 mt-0.5" id="roi-chart-sub">Jika modal sebesar Harga Cash ditaruh di instrumen berbeda.</p>
@@ -455,14 +531,14 @@
           </div>
 
           <!-- Tabel Perbandingan Awam -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
-            <div class="p-4 border-b border-slate-200 bg-slate-50">
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-soft flex flex-col">
+            <div class="p-4 border-b border-slate-200 bg-gradient-to-r from-slate-50 to-indigo-50/30">
               <h3 class="text-sm sm:text-base font-bold text-navy-800">Perbandingan Sederhana: Taruh Uang di Mana?</h3>
               <p class="text-xs text-slate-500 mt-0.5">Perbandingan langsung hasil tunai & karakter risiko dengan modal sebesar <strong>Harga Cash Unit</strong>.</p>
             </div>
             <div class="overflow-x-auto flex-1">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead class="bg-slate-50/70 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                <thead class="bg-slate-50/90 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
                   <tr>
                     <th class="py-3 px-3.5 font-bold">Pilihan Investasi</th>
                     <th class="py-3 px-3 text-right font-bold">Return / Thn</th>
@@ -477,7 +553,7 @@
         </div>
 
         <!-- Catatan Jujur / Realistis -->
-        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
+        <div class="rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/60 border border-amber-200/80 p-4 text-xs text-amber-900 flex items-start gap-3 shadow-sm">
           <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
           <div>
             <strong>Catatan Realistis untuk Diskusi Keluarga:</strong> Klaim ROI 8% dari pihak apartemen umumnya adalah <strong>hitungan kotor (Gross Yield)</strong> sebelum dipotong biaya <strong>IPL/Service Charge, Pajak Sewa (PPh Final 10%), biaya isi perabot (furnish), & potensi unit kosong</strong> saat pergantian penyewa. Gunakan tombol <em>"Bersih (-20% Biaya)"</em> di kanan atas untuk melihat skenario yang lebih aman dan realistis.
@@ -487,14 +563,14 @@
     </section>
 
     <!-- ==================== 6. ACCORDION CHECKLIST DOKUMEN KPA ==================== -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none print-break-inside-avoid">
+    <section class="glass-card rounded-2xl border border-white/80 ring-1 ring-slate-200/80 shadow-soft overflow-hidden print-shadow-none print-break-inside-avoid">
       <button
         type="button"
         id="doc-accordion-btn"
-        class="w-full p-5 flex items-center justify-between text-left hover:bg-slate-50 transition cursor-pointer"
+        class="w-full p-5 flex items-center justify-between text-left hover:bg-slate-50/70 transition cursor-pointer"
       >
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-slate-100 text-navy-800 flex items-center justify-center">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-700 to-indigo-700 text-white flex items-center justify-center shadow-sm">
             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
           </div>
           <div>
@@ -507,7 +583,7 @@
 
       <div id="doc-accordion-content" class="hidden px-5 pb-5 pt-1 border-t border-slate-100 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm pt-3">
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+          <div class="bg-gradient-to-br from-slate-50 to-white rounded-xl p-4 border border-slate-200/80 shadow-sm space-y-2">
             <div class="font-bold text-navy-800">1. Dokumen Identitas</div>
             <ul class="space-y-1 text-slate-600 list-disc list-inside">
               <li>Fotokopi e-KTP pemohon & pasangan</li>
@@ -516,14 +592,14 @@
               <li>Pas foto terbaru pemohon & pasangan</li>
             </ul>
           </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+          <div class="bg-gradient-to-br from-slate-50 to-white rounded-xl p-4 border border-slate-200/80 shadow-sm space-y-2">
             <div class="font-bold text-navy-800">2. Dokumen Penghasilan</div>
             <ul class="space-y-1 text-slate-600 list-disc list-inside">
               <li><strong>Karyawan:</strong> SK Kerja, slip gaji 1–3 bln, rek. koran 3 bln</li>
               <li><strong>Wiraswasta/Prof.:</strong> Rek. koran 3–6 bln, SPT Tahunan / lap. keuangan 1–2 thn, SIUP/NIB/Akta atau SIP</li>
             </ul>
           </div>
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+          <div class="bg-gradient-to-br from-slate-50 to-white rounded-xl p-4 border border-slate-200/80 shadow-sm space-y-2">
             <div class="font-bold text-navy-800">3. Dokumen Agunan (Apartemen)</div>
             <ul class="space-y-1 text-slate-600 list-disc list-inside">
               <li><strong>Unit Baru (Primary):</strong> Surat Pemesanan Unit (SPU) / PPJB dari Skyhouse</li>
@@ -532,7 +608,7 @@
           </div>
         </div>
 
-        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
+        <div class="rounded-xl bg-gradient-to-r from-amber-50 to-orange-50/70 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
           <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
           <div>
             <strong>Catatan SLIK OJK & Biaya Akad:</strong> Pastikan riwayat kredit SLIK OJK berstatus <strong>Kolektibilitas 1 (Lancar)</strong> tanpa tunggakan kartu kredit/paylater. Siapkan dana di luar plafon untuk <strong>Biaya Akad</strong> (Notaris/AJB/APHT, BPHTB, Asuransi Jiwa & Kebakaran) — kecuali skema <strong>BSI</strong> yang mengizinkan biaya notaris & asuransi diangsur sepanjang tenor.
@@ -544,7 +620,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-white border-t border-slate-200 mt-10">
+  <footer class="bg-white/80 backdrop-blur-md border-t border-slate-200/80 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center">
       <p class="text-xs text-slate-500">
         Disiapkan untuk diskusi keluarga <strong class="text-navy-800">Herti Family</strong> • Skyhouse Alam Sutera (Maks. Tenor 15 Thn) • Mengacu PADG BI No. 30/2025 & regulasi KPA BRI, BNI, BSI, Maybank.
@@ -578,13 +654,53 @@
       }
     };
 
-    // 2. AKSEN WARNA PER BANK
+    // 2. TEMA GRADASI & GLOW PER BANK
     const BANK_THEME = {
-      bri:     { hex: '#1d4ed8', bgSoft: 'bg-blue-50',    border: 'border-blue-600',    text: 'text-blue-700',    badge: 'bg-blue-100 text-blue-800' },
-      bni:     { hex: '#ea580c', bgSoft: 'bg-orange-50',  border: 'border-orange-500',  text: 'text-orange-700',  badge: 'bg-orange-100 text-orange-800' },
-      bsi:     { hex: '#059669', bgSoft: 'bg-emerald-50', border: 'border-emerald-600', text: 'text-emerald-700', badge: 'bg-emerald-100 text-emerald-800' },
-      maybank: { hex: '#d97706', bgSoft: 'bg-amber-50',   border: 'border-amber-500',   text: 'text-amber-700',   badge: 'bg-amber-100 text-amber-800' },
-      compare: { hex: '#102a43', bgSoft: 'bg-slate-100',  border: 'border-navy-800',    text: 'text-navy-800',    badge: 'bg-slate-200 text-navy-800' }
+      bri: {
+        hex: '#2563eb',
+        hexEnd: '#4f46e5',
+        gradBtn: 'bg-gradient-to-br from-blue-600 to-indigo-700 text-white border-transparent shadow-glow-blue',
+        gradSoft: 'bg-gradient-to-br from-blue-50 via-indigo-50/60 to-white',
+        border: 'border-blue-500',
+        text: 'text-blue-700',
+        kpiCard: 'bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 shadow-glow-blue'
+      },
+      bni: {
+        hex: '#ea580c',
+        hexEnd: '#f59e0b',
+        gradBtn: 'bg-gradient-to-br from-orange-500 to-amber-600 text-white border-transparent shadow-glow-orange',
+        gradSoft: 'bg-gradient-to-br from-orange-50 via-amber-50/60 to-white',
+        border: 'border-orange-500',
+        text: 'text-orange-700',
+        kpiCard: 'bg-gradient-to-br from-orange-500 via-orange-600 to-amber-700 shadow-glow-orange'
+      },
+      bsi: {
+        hex: '#059669',
+        hexEnd: '#0d9488',
+        gradBtn: 'bg-gradient-to-br from-emerald-600 to-teal-700 text-white border-transparent shadow-glow-emerald',
+        gradSoft: 'bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white',
+        border: 'border-emerald-500',
+        text: 'text-emerald-700',
+        kpiCard: 'bg-gradient-to-br from-emerald-600 via-teal-600 to-teal-800 shadow-glow-emerald'
+      },
+      maybank: {
+        hex: '#d97706',
+        hexEnd: '#ca8a04',
+        gradBtn: 'bg-gradient-to-br from-amber-500 to-yellow-600 text-white border-transparent shadow-glow-amber',
+        gradSoft: 'bg-gradient-to-br from-amber-50 via-yellow-50/60 to-white',
+        border: 'border-amber-500',
+        text: 'text-amber-700',
+        kpiCard: 'bg-gradient-to-br from-amber-500 via-amber-600 to-orange-700 shadow-glow-amber'
+      },
+      compare: {
+        hex: '#102a43',
+        hexEnd: '#312e81',
+        gradBtn: 'bg-gradient-to-br from-navy-800 to-indigo-900 text-white border-transparent shadow-glow-navy',
+        gradSoft: 'bg-gradient-to-br from-slate-100 via-indigo-50/40 to-white',
+        border: 'border-navy-800',
+        text: 'text-navy-800',
+        kpiCard: 'bg-gradient-to-br from-navy-800 to-indigo-900 shadow-glow-navy'
+      }
     };
 
     // 3. REGULASI BANK (DIBATASI MAKS 15 THN OLEH DEVELOPER)
@@ -632,22 +748,18 @@
       bank: 'bri',
       tenorYears: 15,
 
-      // BRI
       briScheme: 'berjenjang_15',
       briCounterRate: 12.75,
       briFreeProvisi: false,
 
-      // BNI
       bniScheme: 'fix3',
       bniFixRate: 5.50,
       bniFloatRate: 8.50,
       bniAdminFee: 1000000,
 
-      // BSI
       bsiScheme: 'mmq',
       bsiSingleMargin: 9.00,
 
-      // Maybank
       maybankScheme: 'akubisa',
       maybankAkubisaFix: 6.50,
       maybankAkubisaFloat: 10.50,
@@ -655,11 +767,9 @@
       maybankRegFix: 6.00,
       maybankRegFloat: 10.50,
 
-      // ROI Simulation
       roiRate: 8.0,
-      roiMode: 'gross', // 'gross' or 'net'
+      roiMode: 'gross',
 
-      // Table
       tableView: 'yearly',
       tableYearFilter: '1'
     };
@@ -673,7 +783,7 @@
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'pointer-events-auto bg-navy-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-navy-600 flex items-center gap-2.5 transition-opacity duration-300';
+      el.className = 'pointer-events-auto bg-gradient-to-r from-navy-900 to-indigo-950 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-elevated border border-white/15 flex items-center gap-2.5 transition-opacity duration-300';
       el.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
       container.appendChild(el);
       lucide.createIcons({ nodes: [el] });
@@ -974,14 +1084,14 @@
     function renderSubSchemeControls() {
       const container = document.getElementById('bank-subscheme-controls');
       if (state.bank === 'compare') {
-        container.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Mode Komparasi otomatis memilih skema representatif yang valid untuk tiap bank sesuai tenor (5–15 tahun) yang dipilih di sebelah kanan.</div>`;
+        container.innerHTML = `<div class="p-3.5 rounded-xl bg-gradient-to-r from-slate-50 to-indigo-50/40 border border-slate-200 text-xs text-slate-600 shadow-sm">Mode Komparasi otomatis memilih skema representatif yang valid untuk tiap bank sesuai tenor (5–15 tahun) yang dipilih di sebelah kanan.</div>`;
         return;
       }
 
       if (state.bank === 'bri') {
         const needsCounter = !['fixed_all', 'berjenjang_15', 'reguler'].includes(state.briScheme);
         container.innerHTML = `
-          <select id="ctrl-bri-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+          <select id="ctrl-bri-scheme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800 shadow-sm focus:ring-2 focus:ring-blue-500/30 focus:outline-none">
             <option value="fixed_all" ${state.briScheme === 'fixed_all' ? 'selected' : ''}>KPP Exclusive — Fixed All Tenor (7,25%–8,00%)</option>
             <option value="berjenjang_10" ${state.briScheme === 'berjenjang_10' ? 'selected' : ''}>KPP Exclusive — Berjenjang 10 Thn (Min. 10 Thn)</option>
             <option value="berjenjang_15" ${state.briScheme === 'berjenjang_15' ? 'selected' : ''}>KPP Exclusive — Berjenjang 15 Thn (Khusus 15 Thn)</option>
@@ -992,15 +1102,15 @@
             <option value="reguler" ${state.briScheme === 'reguler' ? 'selected' : ''}>BRI Reguler Non-Promo (9,25% → 12,75%)</option>
           </select>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white shadow-sm cursor-pointer">
               <input type="checkbox" id="ctrl-bri-free-provisi" ${state.briFreeProvisi ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600" />
               <span class="text-xs font-semibold text-slate-700">Promo Bebas Provisi (0%)</span>
             </label>
             ${needsCounter ? `
-              <div class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="px-3 py-2 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white shadow-sm">
                 <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                   <span>Counter Rate (Floating)</span>
-                  <span class="text-blue-700">${state.briCounterRate.toFixed(2)}%</span>
+                  <span class="text-blue-700 font-bold">${state.briCounterRate.toFixed(2)}%</span>
                 </div>
                 <input type="range" id="ctrl-bri-counter" min="11" max="14" step="0.25" value="${state.briCounterRate}" class="w-full" />
               </div>
@@ -1026,21 +1136,21 @@
 
       else if (state.bank === 'bni') {
         container.innerHTML = `
-          <select id="ctrl-bni-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+          <select id="ctrl-bni-scheme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800 shadow-sm">
             <option value="fix3" ${state.bniScheme === 'fix3' ? 'selected' : ''}>BNI Griya — Fixed 3 Thn → Floating SBDK (Min. 5 Thn)</option>
             <option value="fix5" ${state.bniScheme === 'fix5' ? 'selected' : ''}>BNI Griya — Fixed 5 Thn → Floating SBDK (Min. 10 Thn)</option>
           </select>
-          <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-gradient-to-r from-orange-50/50 to-white border border-orange-200/60 shadow-sm">
             <div>
-              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Fixed</span><span class="text-orange-700">${state.bniFixRate.toFixed(2)}%</span></div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Fixed</span><span class="text-orange-700 font-bold">${state.bniFixRate.toFixed(2)}%</span></div>
               <input type="range" id="ctrl-bni-fix" min="3.5" max="8.5" step="0.25" value="${state.bniFixRate}" class="w-full" />
             </div>
             <div>
-              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>SBDK</span><span class="text-navy-800">${state.bniFloatRate.toFixed(2)}%</span></div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>SBDK</span><span class="text-navy-800 font-bold">${state.bniFloatRate.toFixed(2)}%</span></div>
               <input type="range" id="ctrl-bni-float" min="7.5" max="12.5" step="0.25" value="${state.bniFloatRate}" class="w-full" />
             </div>
             <div>
-              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Admin</span><span class="text-navy-800">${formatShortRp(state.bniAdminFee)}</span></div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Admin</span><span class="text-navy-800 font-bold">${formatShortRp(state.bniAdminFee)}</span></div>
               <input type="range" id="ctrl-bni-admin" min="750000" max="2500000" step="250000" value="${state.bniAdminFee}" class="w-full" />
             </div>
           </div>
@@ -1058,20 +1168,20 @@
 
       else if (state.bank === 'bsi') {
         container.innerHTML = `
-          <select id="ctrl-bsi-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+          <select id="ctrl-bsi-scheme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800 shadow-sm">
             <option value="mmq" ${state.bsiScheme === 'mmq' ? 'selected' : ''}>MMQ Berjenjang / Step-Up (4,50% → 10,75%)</option>
             <option value="murabahah" ${state.bsiScheme === 'murabahah' ? 'selected' : ''}>Murabahah Single Margin / Pasti (Default 9,00%)</option>
           </select>
           ${state.bsiScheme === 'murabahah' ? `
-            <div class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="px-3.5 py-2.5 rounded-xl border border-emerald-200/70 bg-gradient-to-r from-emerald-50/60 to-white shadow-sm">
               <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                 <span>Margin Pasti (Setara Anuitas p.a.)</span>
-                <span class="text-emerald-700">${state.bsiSingleMargin.toFixed(2)}%</span>
+                <span class="text-emerald-700 font-bold">${state.bsiSingleMargin.toFixed(2)}%</span>
               </div>
               <input type="range" id="ctrl-bsi-margin" min="7" max="10.5" step="0.25" value="${state.bsiSingleMargin}" class="w-full" />
             </div>
           ` : `
-            <div class="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-[11px] text-emerald-800 font-medium">
+            <div class="px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 to-teal-50/70 text-[11px] text-emerald-900 font-semibold shadow-sm">
               ✓ Bebas Provisi (Rp 0), Bebas Appraisal (< Rp 5 M), & bebas denda keterlambatan.
             </div>
           `}
@@ -1088,13 +1198,13 @@
 
       else if (state.bank === 'maybank') {
         container.innerHTML = `
-          <select id="ctrl-maybank-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+          <select id="ctrl-maybank-scheme" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800 shadow-sm">
             <option value="akubisa" ${state.maybankScheme === 'akubisa' ? 'selected' : ''}>KPR Akubisa (5 Thn Bunga Saja • Min. 10 Thn, DP Min. 5%)</option>
             <option value="bebas_bunga" ${state.maybankScheme === 'bebas_bunga' ? 'selected' : ''}>KPR Bebas Bunga (Offset 75% Saldo • Maks. 15 Thn)</option>
             <option value="reguler" ${state.maybankScheme === 'reguler' ? 'selected' : ''}>KPR Reguler (Fix 3 Thn → Float • Maks. 15 Thn)</option>
           </select>
           ${state.maybankScheme === 'bebas_bunga' ? `
-            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+            <div class="p-3.5 rounded-xl bg-gradient-to-r from-amber-50 to-yellow-50/70 border border-amber-200 space-y-1.5 shadow-sm">
               <div class="flex justify-between text-xs font-bold text-amber-900">
                 <span>Saldo Tabungan Terhubung (Maks. 7 Rek.)</span>
                 <span>${formatRp(state.maybankOffsetBalance)}</span>
@@ -1103,18 +1213,18 @@
               <div class="text-[11px] text-amber-800">75% saldo (<strong>${formatRp(state.maybankOffsetBalance * 0.75)}</strong>) mengurangi pokok perhitungan bunga bulanan.</div>
             </div>
           ` : `
-            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-gradient-to-r from-amber-50/50 to-white border border-amber-200/70 shadow-sm">
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                   <span>${state.maybankScheme === 'akubisa' ? 'Bunga Thn 1–5' : 'Fixed 3 Thn'}</span>
-                  <span class="text-amber-700">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFix : state.maybankRegFix).toFixed(2)}%</span>
+                  <span class="text-amber-700 font-bold">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFix : state.maybankRegFix).toFixed(2)}%</span>
                 </div>
                 <input type="range" id="ctrl-mb-fix" min="4.5" max="9.5" step="0.25" value="${state.maybankScheme === 'akubisa' ? state.maybankAkubisaFix : state.maybankRegFix}" class="w-full" />
               </div>
               <div>
                 <div class="flex justify-between text-[11px] font-semibold text-slate-600">
                   <span>${state.maybankScheme === 'akubisa' ? 'Anuitas Thn 6+' : 'Floating'}</span>
-                  <span class="text-navy-800">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFloat : state.maybankRegFloat).toFixed(2)}%</span>
+                  <span class="text-navy-800 font-bold">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFloat : state.maybankRegFloat).toFixed(2)}%</span>
                 </div>
                 <input type="range" id="ctrl-mb-float" min="8.5" max="13" step="0.25" value="${state.maybankScheme === 'akubisa' ? state.maybankAkubisaFloat : state.maybankRegFloat}" class="w-full" />
               </div>
@@ -1151,12 +1261,12 @@
         const active = btn.dataset.unit === state.unitId;
         const check = btn.querySelector('.unit-check');
         if (active) {
-          btn.className = `unit-btn text-left p-3.5 rounded-xl border-2 ${theme.border} ${theme.bgSoft} text-navy-900 transition cursor-pointer`;
-          check.className = 'unit-check w-4 h-4 rounded-full bg-navy-800 text-white flex items-center justify-center';
-          check.innerHTML = '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+          btn.className = `unit-btn card-lift text-left p-4 rounded-2xl border-2 ${theme.border} ${theme.gradSoft} text-navy-900 shadow-soft transition-all cursor-pointer`;
+          check.className = 'unit-check w-5 h-5 rounded-full bg-gradient-to-br from-navy-700 to-indigo-700 text-white flex items-center justify-center shadow-sm';
+          check.innerHTML = '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
         } else {
-          btn.className = 'unit-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 transition cursor-pointer';
-          check.className = 'unit-check w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center';
+          btn.className = 'unit-btn card-lift text-left p-4 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-slate-300 text-slate-600 transition-all cursor-pointer';
+          check.className = 'unit-check w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center';
           check.innerHTML = '';
         }
       });
@@ -1164,22 +1274,19 @@
       document.querySelectorAll('.dp-btn').forEach(btn => {
         const active = btn.dataset.dp === state.dpMode;
         btn.className = active
-          ? 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer'
-          : 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-500 hover:text-slate-800 transition cursor-pointer';
+          ? 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-bold bg-gradient-to-r from-navy-800 to-indigo-900 text-white shadow-sm transition-all cursor-pointer'
+          : 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all cursor-pointer';
       });
 
       document.querySelectorAll('.bank-btn').forEach(btn => {
         const b = btn.dataset.bank;
         const active = b === state.bank;
         const bt = BANK_THEME[b];
+        const spanClass = b === 'compare' ? 'col-span-2 sm:col-span-1' : '';
         if (active) {
-          btn.className = b === 'compare'
-            ? 'bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 border-navy-800 bg-navy-800 text-white text-left transition cursor-pointer'
-            : `bank-btn p-3 rounded-xl border-2 ${bt.border} ${bt.bgSoft} ${bt.text} text-left transition cursor-pointer`;
+          btn.className = `bank-btn card-lift ${spanClass} p-3.5 rounded-2xl border-2 ${bt.gradBtn} text-left transition-all cursor-pointer`;
         } else {
-          btn.className = b === 'compare'
-            ? 'bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-navy-800 text-left transition cursor-pointer'
-            : 'bank-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 text-left transition cursor-pointer';
+          btn.className = `bank-btn card-lift ${spanClass} p-3.5 rounded-2xl border-2 border-slate-200/80 bg-white hover:border-slate-300 text-slate-600 text-left shadow-sm transition-all cursor-pointer`;
         }
       });
 
@@ -1193,15 +1300,15 @@
         if (disabled) {
           const reason = t < min ? `Min. ${min} thn` : `Maks. ${max} thn`;
           btn.title = `Tidak tersedia (${reason})`;
-          btn.className = 'tenor-btn py-2.5 px-2 rounded-xl border border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed text-center';
+          btn.className = 'tenor-btn py-3 px-2 rounded-xl border border-slate-100 bg-slate-50/80 text-slate-300 cursor-not-allowed text-center';
           btn.innerHTML = `<div class="text-xs font-semibold">${t} Tahun</div><div class="text-[10px] leading-tight mt-0.5">${reason}</div>`;
         } else if (t === state.tenorYears) {
           btn.title = `${t} Tahun`;
-          btn.className = `tenor-btn py-2.5 px-2 rounded-xl border-2 ${theme.border} ${theme.bgSoft} ${theme.text} text-center cursor-pointer shadow-sm`;
-          btn.innerHTML = `<div class="text-xs font-extrabold">${t} Tahun</div><div class="text-[10px] font-semibold opacity-80 mt-0.5">${t * 12} bulan</div>`;
+          btn.className = `tenor-btn py-3 px-2 rounded-xl border-2 ${theme.gradBtn} text-center cursor-pointer transition-all`;
+          btn.innerHTML = `<div class="text-xs font-extrabold">${t} Tahun</div><div class="text-[10px] font-semibold opacity-90 mt-0.5">${t * 12} bulan</div>`;
         } else {
           btn.title = `${t} Tahun`;
-          btn.className = 'tenor-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-slate-700 text-center cursor-pointer';
+          btn.className = 'tenor-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm text-slate-700 text-center cursor-pointer transition-all';
           btn.innerHTML = `<div class="text-xs font-bold">${t} Tahun</div><div class="text-[10px] text-slate-400 mt-0.5">${t * 12} bulan</div>`;
         }
       });
@@ -1210,24 +1317,23 @@
       const btnM = document.getElementById('btn-table-monthly');
       const yf = document.getElementById('year-filter');
       if (state.tableView === 'yearly') {
-        btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer';
+        btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-navy-800 to-indigo-900 text-white shadow-sm transition cursor-pointer';
         btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer';
         yf.classList.add('hidden');
       } else {
-        btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer';
+        btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-navy-800 to-indigo-900 text-white shadow-sm transition cursor-pointer';
         btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer';
         yf.classList.remove('hidden');
       }
 
-      // ROI Gross vs Net button styles
       const btnGross = document.getElementById('btn-roi-gross');
       const btnNet = document.getElementById('btn-roi-net');
       if (state.roiMode === 'gross') {
-        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition cursor-pointer';
-        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/80 hover:bg-white/20 transition cursor-pointer';
+        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
+        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/85 hover:bg-white/20 transition-all cursor-pointer';
       } else {
-        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition cursor-pointer';
-        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/80 hover:bg-white/20 transition cursor-pointer';
+        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition-all cursor-pointer';
+        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/85 hover:bg-white/20 transition-all cursor-pointer';
       }
     }
 
@@ -1252,7 +1358,7 @@
       if (state.bank === 'compare') {
         singleView.classList.add('hidden');
         compareView.classList.remove('hidden');
-        timelineBox.className = 'mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600';
+        timelineBox.className = 'mt-3.5 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-50 to-indigo-50/40 p-3.5 text-xs text-slate-700 shadow-sm';
         timelineBox.innerHTML = `<strong>Mode Komparasi Tenor ${state.tenorYears} Tahun:</strong> Membandingkan skema unggulan yang valid dari BRI, BNI, BSI, dan Maybank secara bersamaan.`;
         document.getElementById('print-selection-summary').textContent =
           `Komparasi 4 Bank • ${unit.name} • Tenor ${state.tenorYears} Thn • Plafon ${formatRp(plafond)}`;
@@ -1267,13 +1373,12 @@
         const grandTotal = totalDanaAwal + sim.totalPaid;
         const diffCash = grandTotal - unit.cashPrice;
 
-        timelineBox.className = `mt-3 rounded-xl border ${theme.border} ${theme.bgSoft} p-3 text-xs text-slate-800 space-y-1`;
+        timelineBox.className = `mt-3.5 rounded-xl border ${theme.border}/50 ${theme.gradSoft} p-3.5 text-xs text-slate-800 space-y-1 shadow-sm`;
         timelineBox.innerHTML = sim.timelineHtml;
 
-        document.getElementById('kpi-card-1').className = `bg-white rounded-2xl border-2 ${theme.border} p-4 shadow-sm print-shadow-none print-break-inside-avoid`;
-        const kpi1Val = document.getElementById('kpi-yr1');
-        kpi1Val.className = `text-xl font-extrabold mt-1.5 ${theme.text}`;
-        kpi1Val.textContent = formatRp(sim.yr1Monthly);
+        // Card 1 with bank gradient
+        document.getElementById('kpi-card-1').className = `card-lift rounded-2xl p-4 sm:p-5 text-white relative overflow-hidden print-shadow-none print-break-inside-avoid ${theme.kpiCard}`;
+        document.getElementById('kpi-yr1').textContent = formatRp(sim.yr1Monthly);
         document.getElementById('kpi-yr1-sub').textContent =
           sim.isAkubisa ? `Hanya bunga (${formatRate(sim.yr1Rate)}) Thn 1–5` : `Rate awal ${formatRate(sim.yr1Rate)}`;
 
@@ -1294,10 +1399,10 @@
 
         const banner = document.getElementById('special-highlight-banner');
         if (sim.isBebasBunga) {
-          banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex items-start gap-3 print-break-inside-avoid text-xs sm:text-sm';
+          banner.className = 'rounded-2xl p-4 border bg-gradient-to-r from-amber-50 via-yellow-50/80 to-emerald-50/50 border-amber-200 text-amber-900 flex items-start gap-3 shadow-soft print-break-inside-avoid text-xs sm:text-sm';
           banner.innerHTML = `<i data-lucide="sparkles" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i><div><strong>Penghematan KPR Bebas Bunga:</strong> Dengan saldo terhubung ${formatRp(state.maybankOffsetBalance)} (75% = ${formatRp(state.maybankOffsetBalance * 0.75)}), total bunga yang dihemat mencapai <strong class="text-emerald-700">${formatRp(sim.totalInterestSaved)}</strong> sepanjang tenor!</div>`;
         } else if (sim.isAkubisa) {
-          banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex items-start gap-3 print-break-inside-avoid text-xs sm:text-sm';
+          banner.className = 'rounded-2xl p-4 border bg-gradient-to-r from-amber-50 to-orange-50/70 border-amber-200 text-amber-900 flex items-start gap-3 shadow-soft print-break-inside-avoid text-xs sm:text-sm';
           banner.innerHTML = `<i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i><div><strong>Catatan KPR Akubisa:</strong> Tahun 1–5 hanya membayar bunga (pokok utang tetap ${formatRp(plafond)}). Mulai Tahun ke-6 cicilan naik menjadi <strong>${formatRp(sim.peakMonthly)}/bln</strong> untuk melunasi pokok & bunga di sisa tenor.</div>`;
         } else {
           banner.className = 'hidden';
@@ -1308,38 +1413,46 @@
           <div class="flex justify-between"><span class="text-slate-500">Uang Muka (BF + DP)</span><span class="font-semibold text-emerald-700">${formatRp(totalUpfrontDP)}</span></div>
           <div class="flex justify-between"><span class="text-slate-500">Plafon Pinjaman</span><span class="font-bold text-navy-800">${formatRp(plafond)}</span></div>
           <div class="border-t border-slate-100 my-1"></div>
-          <div class="flex justify-between"><span class="text-slate-500">Biaya Provisi</span><span class="font-semibold">${sim.provisi === 0 ? '<span class="text-emerald-600">Gratis (Rp 0)</span>' : formatRp(sim.provisi)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Biaya Provisi</span><span class="font-semibold">${sim.provisi === 0 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Gratis (Rp 0)</span>' : formatRp(sim.provisi)}</span></div>
           <div class="flex justify-between"><span class="text-slate-500">Biaya Administrasi</span><span class="font-semibold">${formatRp(sim.admin)}</span></div>
-          <div class="flex justify-between"><span class="text-slate-500">Biaya Appraisal</span><span class="font-semibold">${sim.appraisal === 0 ? '<span class="text-emerald-600">Gratis / Termasuk</span>' : formatRp(sim.appraisal)}</span></div>
-          <div class="flex justify-between pt-2 border-t border-slate-200 font-bold text-navy-800"><span>Total Dana Awal</span><span>${formatRp(totalDanaAwal)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Biaya Appraisal</span><span class="font-semibold">${sim.appraisal === 0 ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Gratis / Termasuk</span>' : formatRp(sim.appraisal)}</span></div>
+          <div class="flex justify-between pt-2.5 border-t border-slate-200 font-extrabold text-navy-800 text-sm"><span>Total Dana Awal</span><span>${formatRp(totalDanaAwal)}</span></div>
         `;
         document.getElementById('brochure-ref-box').innerHTML = `<strong>Referensi Brosur Sales (${unit.shortName}):</strong><br/>${unit.brochureRef}`;
 
         const info = BANK_INFO[state.bank];
         document.getElementById('reg-bank-title').textContent = info.name;
         document.getElementById('reg-bank-grid').innerHTML = `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Batas Tenor & DP</div><div class="text-slate-600">Maks. ${info.maxTenor} tahun (batas apartemen) • ${info.dpNote}</div></div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Syarat Usia Debitur</div><div class="text-slate-600">${info.usia}</div></div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Persyaratan & Rasio Utang</div><div class="text-slate-600">${info.syarat}</div></div>
-          <div class="p-3 rounded-xl ${theme.bgSoft} border ${theme.border}/30"><div class="font-bold ${theme.text} mb-1">Keunggulan Produk</div><div class="text-slate-700">${info.keunggulan}</div></div>
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-white border border-slate-200/80 shadow-sm"><div class="font-bold text-navy-800 mb-1">Batas Tenor & DP</div><div class="text-slate-600">Maks. ${info.maxTenor} tahun (batas apartemen) • ${info.dpNote}</div></div>
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-white border border-slate-200/80 shadow-sm"><div class="font-bold text-navy-800 mb-1">Syarat Usia Debitur</div><div class="text-slate-600">${info.usia}</div></div>
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-white border border-slate-200/80 shadow-sm"><div class="font-bold text-navy-800 mb-1">Persyaratan & Rasio Utang</div><div class="text-slate-600">${info.syarat}</div></div>
+          <div class="p-3.5 rounded-xl ${theme.gradSoft} border ${theme.border}/40 shadow-sm"><div class="font-bold ${theme.text} mb-1">Keunggulan Produk</div><div class="text-slate-700">${info.keunggulan}</div></div>
         `;
 
-        renderSingleCharts(unit, totalUpfrontDP, plafond, sim, theme.hex);
+        renderSingleCharts(unit, totalUpfrontDP, plafond, sim, theme);
         renderAmortizationTable(sim);
       }
 
-      // Render ROI & Perbandingan Investasi
       renderROISection(unit, activeSimForRoi);
-
       lucide.createIcons();
     }
 
-    // 14. GRAFIK SINGLE BANK
-    function renderSingleCharts(unit, totalUpfrontDP, plafond, sim, accentHex) {
+    // Helper: Vertical Canvas Gradient
+    function makeVertGrad(ctx, colorTop, colorBottom) {
+      const g = ctx.createLinearGradient(0, 0, 0, 320);
+      g.addColorStop(0, colorTop);
+      g.addColorStop(1, colorBottom);
+      return g;
+    }
+
+    // 14. GRAFIK SINGLE BANK (DENGAN CANVAS GRADIENT)
+    function renderSingleCharts(unit, totalUpfrontDP, plafond, sim, theme) {
       const labels = Array.from({ length: state.tenorYears }, (_, i) => `Th ${i + 1}`);
       const monthlyData = Array.from({ length: state.tenorYears }, (_, y) => Math.round(sim.rows[y * 12].installment));
 
       const ctx1 = document.getElementById('monthlyChart').getContext('2d');
+      const areaGrad = makeVertGrad(ctx1, theme.hex + '45', theme.hex + '03');
+
       if (monthlyChartInstance) monthlyChartInstance.destroy();
       monthlyChartInstance = new Chart(ctx1, {
         type: 'line',
@@ -1348,13 +1461,16 @@
           datasets: [{
             label: sim.schemeLabel,
             data: monthlyData,
-            borderColor: accentHex,
-            backgroundColor: accentHex + '1a',
+            borderColor: theme.hex,
+            backgroundColor: areaGrad,
             borderWidth: 3,
             stepped: true,
             fill: true,
-            pointRadius: 3,
-            pointBackgroundColor: accentHex
+            pointRadius: 3.5,
+            pointHoverRadius: 6,
+            pointBackgroundColor: '#ffffff',
+            pointBorderColor: theme.hex,
+            pointBorderWidth: 2.5
           }]
         },
         options: {
@@ -1372,15 +1488,19 @@
       });
 
       const ctx2 = document.getElementById('totalCostChart').getContext('2d');
+      const gradEmerald = makeVertGrad(ctx2, '#10b981', '#047857');
+      const gradNavy = makeVertGrad(ctx2, '#334155', '#0f172a');
+      const gradRose = makeVertGrad(ctx2, '#fb7185', '#e11d48');
+
       if (totalCostChartInstance) totalCostChartInstance.destroy();
       totalCostChartInstance = new Chart(ctx2, {
         type: 'bar',
         data: {
           labels: ['Harga Cash', `KPA ${state.bank.toUpperCase()} (${state.tenorYears} Thn)`],
           datasets: [
-            { label: 'Cash / Uang Muka + Biaya Bank', data: [unit.cashPrice, totalUpfrontDP + sim.totalBankFees], backgroundColor: '#059669', borderRadius: 4 },
-            { label: 'Pokok Pinjaman', data: [0, plafond], backgroundColor: '#102a43', borderRadius: 4 },
-            { label: 'Total Bunga', data: [0, Math.round(sim.totalInterest)], backgroundColor: '#f43f5e', borderRadius: 4 }
+            { label: 'Cash / Uang Muka + Biaya Bank', data: [unit.cashPrice, totalUpfrontDP + sim.totalBankFees], backgroundColor: gradEmerald, borderRadius: 6 },
+            { label: 'Pokok Pinjaman', data: [0, plafond], backgroundColor: gradNavy, borderRadius: 6 },
+            { label: 'Total Bunga', data: [0, Math.round(sim.totalInterest)], backgroundColor: gradRose, borderRadius: 6 }
           ]
         },
         options: {
@@ -1425,12 +1545,12 @@
           const sumP = sl.reduce((a, b) => a + b.principal, 0);
           const sumI = sl.reduce((a, b) => a + b.interest, 0);
           rowsHtml.push(`
-            <tr class="hover:bg-slate-50/80">
+            <tr class="hover:bg-indigo-50/40 transition-colors">
               <td class="py-2.5 px-4 font-bold text-navy-800">Tahun ${y}</td>
-              <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold">${formatRate(sl[0].rate)}</span></td>
+              <td class="py-2.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold text-slate-700">${formatRate(sl[0].rate)}</span></td>
               <td class="py-2.5 px-4 text-right font-bold text-navy-800">${formatRp(sl[0].installment)}</td>
               <td class="py-2.5 px-4 text-right text-slate-700">${formatRp(sumP)}</td>
-              <td class="py-2.5 px-4 text-right text-rose-600">${formatRp(sumI)}</td>
+              <td class="py-2.5 px-4 text-right text-rose-600 font-medium">${formatRp(sumI)}</td>
               <td class="py-2.5 px-4 text-right font-semibold text-slate-600">${formatRp(sl[sl.length - 1].balance)}</td>
             </tr>
           `);
@@ -1448,10 +1568,10 @@
         `;
         const filtered = state.tableYearFilter === 'all' ? sim.rows : sim.rows.filter(r => r.year === Number(state.tableYearFilter));
         tbody.innerHTML = filtered.map(r => `
-          <tr class="hover:bg-slate-50/80">
+          <tr class="hover:bg-indigo-50/40 transition-colors">
             <td class="py-2.5 px-4 font-semibold text-slate-700">${r.month}</td>
             <td class="py-2.5 px-4 text-slate-500">Th ${r.year}</td>
-            <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold">${formatRate(r.rate)}</span></td>
+            <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200/80 text-[11px] font-bold">${formatRate(r.rate)}</span></td>
             <td class="py-2.5 px-4 text-right font-bold text-navy-800">${formatRp(r.installment)}</td>
             <td class="py-2.5 px-4 text-right text-slate-700">${formatRp(r.principal)}</td>
             <td class="py-2.5 px-4 text-right text-rose-600">${formatRp(r.interest)}</td>
@@ -1484,11 +1604,11 @@
         const isCheapest = grand === minGrand;
         if (isCheapest) cheapestSim = r;
         return `
-          <tr class="${isCheapest ? 'bg-emerald-50/60' : 'hover:bg-slate-50'}">
+          <tr class="${isCheapest ? 'bg-gradient-to-r from-emerald-50/90 to-teal-50/40' : 'hover:bg-slate-50'} transition-colors">
             <td class="py-4 px-4">
               <div class="font-extrabold text-navy-800 flex items-center gap-2">
                 <span>${r.bank.toUpperCase()}</span>
-                ${isCheapest ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Total Termurah</span>' : ''}
+                ${isCheapest ? '<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-[10px] font-bold shadow-sm">Total Termurah</span>' : ''}
               </div>
               <div class="text-xs text-slate-500 mt-0.5">${r.schemeLabel}</div>
             </td>
@@ -1513,9 +1633,9 @@
             data: Array.from({ length: t }, (_, y) => Math.round(r.rows[y * 12].installment)),
             borderColor: BANK_THEME[r.bank].hex,
             backgroundColor: 'transparent',
-            borderWidth: 2.5,
+            borderWidth: 3,
             stepped: true,
-            pointRadius: 2
+            pointRadius: 2.5
           }))
         },
         options: {
@@ -1547,21 +1667,18 @@
       const monthlyRent = annualRent / 12;
       const paybackYears = effectiveRate > 0 ? (1 / effectiveRate) : 0;
 
-      // Benchmark Rates (Net to pocket)
-      const depositoNetRate = 0.035 * 0.80; // 3.5% gross - 20% pajak = 2.8% net
-      const sbnNetRate = 0.060 * 0.90;      // 6.0% gross - 10% pajak = 5.4% net
+      const depositoNetRate = 0.035 * 0.80;
+      const sbnNetRate = 0.060 * 0.90;
       const depositoMonthly = (baseCapital * depositoNetRate) / 12;
       const sbnMonthly = (baseCapital * sbnNetRate) / 12;
-      const emasYearlyAvg = baseCapital * 0.085; // ~8.5% historis (no monthly cashflow)
+      const emasYearlyAvg = baseCapital * 0.085;
 
-      // Update Header & Badge
       document.getElementById('roi-slider-badge').textContent = state.roiRate.toFixed(1).replace('.', ',') + '%';
       document.getElementById('roi-header-subtitle').innerHTML =
         `Basis modal <strong>${unit.shortName} (Cash ${formatRp(baseCapital)})</strong> • Mode: <strong>${modeLabel} (${(effectiveRate * 100).toFixed(1).replace('.', ',')}% / thn)</strong>.`;
       document.getElementById('roi-chart-sub').textContent =
         `Simulasi modal ${formatShortRp(baseCapital)} (${unit.shortName}) ditempatkan di berbagai instrumen.`;
 
-      // Update 4 Cards
       document.getElementById('roi-monthly-income').textContent = formatRp(monthlyRent);
       document.getElementById('roi-monthly-sub').textContent =
         state.roiMode === 'net'
@@ -1573,7 +1690,6 @@
 
       document.getElementById('roi-payback').textContent = `${paybackYears.toFixed(1).replace('.', ',')} Tahun`;
 
-      // Card 4: Cashflow KPA (Sisa Nombok)
       const kpaYr1 = activeSim ? activeSim.yr1Monthly : 0;
       const nombok = kpaYr1 - monthlyRent;
       const nombokEl = document.getElementById('roi-nombok');
@@ -1590,7 +1706,6 @@
         nombokSub.innerHTML = `Cicilan Thn 1 ${bankTag} (${formatShortRp(kpaYr1)}) dikurangi sewa (${formatShortRp(monthlyRent)}).`;
       }
 
-      // Family-friendly Narrative Analogy
       const vsDepositoX = (monthlyRent / depositoMonthly).toFixed(1).replace('.', ',');
       const diffSbn = monthlyRent - sbnMonthly;
       const diffSbnText = diffSbn >= 0
@@ -1607,7 +1722,6 @@
         <p>${kpaStory} Namun perlu diingat, beda dengan Deposito/SBN yang langsung cair tiap bulan, hasil apartemen sangat bergantung pada <strong>keterisian penyewa</strong>.</p>
       `;
 
-      // Benchmark Table
       const benchmarks = [
         {
           name: `Apartemen Skyhouse (${state.roiMode === 'net' ? 'Net' : 'Gross'})`,
@@ -1640,10 +1754,10 @@
       ];
 
       document.getElementById('roi-benchmark-tbody').innerHTML = benchmarks.map(b => `
-        <tr class="${b.highlight ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
+        <tr class="${b.highlight ? 'bg-gradient-to-r from-emerald-50/90 to-teal-50/40' : 'hover:bg-slate-50'} transition-colors">
           <td class="py-3 px-3.5 font-bold ${b.highlight ? 'text-emerald-900' : 'text-navy-800'}">
             ${b.name}
-            ${b.highlight ? '<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] uppercase">Target</span>' : ''}
+            ${b.highlight ? '<span class="ml-1 inline-block px-2 py-0.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-[9px] uppercase shadow-sm">Target</span>' : ''}
           </td>
           <td class="py-3 px-3 text-right font-bold ${b.highlight ? 'text-emerald-700' : 'text-slate-700'}">${b.rateText}</td>
           <td class="py-3 px-3 text-right font-extrabold ${b.highlight ? 'text-emerald-700' : 'text-navy-800'}">${b.monthlyText}</td>
@@ -1651,8 +1765,13 @@
         </tr>
       `).join('');
 
-      // ROI Comparison Bar Chart
+      // ROI Comparison Bar Chart with Gradients
       const ctxRoi = document.getElementById('roiCompareChart').getContext('2d');
+      const g1 = makeVertGrad(ctxRoi, '#10b981', '#047857');
+      const g2 = makeVertGrad(ctxRoi, '#3b82f6', '#1d4ed8');
+      const g3 = makeVertGrad(ctxRoi, '#94a3b8', '#475569');
+      const g4 = makeVertGrad(ctxRoi, '#f59e0b', '#b45309');
+
       if (roiCompareChartInstance) roiCompareChartInstance.destroy();
       roiCompareChartInstance = new Chart(ctxRoi, {
         type: 'bar',
@@ -1661,9 +1780,9 @@
           datasets: [{
             label: 'Uang Masuk / Bulan',
             data: [Math.round(monthlyRent), Math.round(sbnMonthly), Math.round(depositoMonthly), 0],
-            backgroundColor: ['#059669', '#1d4ed8', '#64748b', '#d97706'],
-            borderRadius: 8,
-            maxBarThickness: 48
+            backgroundColor: [g1, g2, g3, g4],
+            borderRadius: 10,
+            maxBarThickness: 50
           }]
         },
         options: {
@@ -1725,7 +1844,6 @@
     document.getElementById('btn-table-monthly').addEventListener('click', () => { state.tableView = 'monthly'; renderAll(); });
     document.getElementById('year-filter').addEventListener('change', (e) => { state.tableYearFilter = e.target.value; renderAll(); });
 
-    // ROI Listeners
     document.getElementById('ctrl-roi-rate').addEventListener('input', (e) => {
       state.roiRate = Number(e.target.value);
       renderAll();
@@ -1739,7 +1857,6 @@
       renderAll();
     });
 
-    // Accordion Checklist Dokumen
     document.getElementById('doc-accordion-btn').addEventListener('click', () => {
       const content = document.getElementById('doc-accordion-content');
       const icon = document.getElementById('doc-accordion-icon');
