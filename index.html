@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Herti Family • Laporan Simulasi KPA Skyhouse Alam Sutera</title>
+  <title>Herti Family • Laporan Simulasi KPA & ROI Skyhouse Alam Sutera</title>
 
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -71,10 +71,10 @@
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-navy-800 text-xs font-semibold tracking-wide mb-2">
             <i data-lucide="home" class="w-3.5 h-3.5 text-emerald-600"></i>
-            <span>Herti Family • Laporan Simulasi KPA Skyhouse Alam Sutera</span>
+            <span>Herti Family • Laporan Simulasi KPA & ROI Skyhouse Alam Sutera</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-800 tracking-tight">
-            Simulasi KPA Multi-Bank
+            Simulasi KPA Multi-Bank & Potensi Return
           </h1>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">
             Validasi ketat skema resmi <strong>BRI, BNI, BSI, & Maybank</strong> dengan batas tenor <strong>maksimal 15 tahun</strong> sesuai ketentuan apartemen (mengacu PADG BI No. 30/2025).
@@ -368,6 +368,124 @@
       </section>
     </div>
 
+    <!-- ==================== SECTION BARU: SIMULASI POTENSI RETURN (ROI 8%) & PERBANDINGAN INVESTASI ==================== -->
+    <section id="roi-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none print-break-inside-avoid">
+      <!-- Header Section ROI -->
+      <div class="p-5 sm:p-6 border-b border-slate-200 bg-gradient-to-r from-emerald-900 to-navy-800 text-white">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-2">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+              <span>Gambaran Hasil Investasi untuk Keluarga</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">
+              Simulasi Potensi Return Sewa (Klaim ROI ~8%) & Perbandingan Alternatif
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1" id="roi-header-subtitle">
+              Menggambarkan uang sewa yang masuk tiap bulan/tahun jika unit disewakan, dibandingkan dengan Deposito, SBN Ritel, & Emas.
+            </p>
+          </div>
+
+          <!-- Kontrol ROI Interaktif -->
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3.5 w-full lg:w-80 space-y-2.5 no-print">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span>Asumsi ROI Sewa / Tahun</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500 text-white" id="roi-slider-badge">8,0%</span>
+            </div>
+            <input type="range" id="ctrl-roi-rate" min="4" max="10" step="0.5" value="8" class="w-full accent-emerald-400 cursor-pointer" />
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" id="btn-roi-gross" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                Kotor (Klaim Brosur)
+              </button>
+              <button type="button" id="btn-roi-net" class="flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold transition cursor-pointer">
+                Bersih (-20% Biaya)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- 4 Kartu Ringkasan Return -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Potensi Uang Sewa / Bulan</div>
+            <div class="text-2xl font-extrabold text-emerald-700 mt-1.5" id="roi-monthly-income">Rp 0</div>
+            <p class="text-[11px] text-emerald-900/75 mt-1" id="roi-monthly-sub"></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Potensi Uang Sewa / Tahun</div>
+            <div class="text-2xl font-extrabold text-navy-800 mt-1.5" id="roi-yearly-income">Rp 0</div>
+            <p class="text-[11px] text-slate-500 mt-1" id="roi-yearly-sub"></p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Estimasi Balik Modal (Cash)</div>
+            <div class="text-2xl font-extrabold text-navy-800 mt-1.5" id="roi-payback">0 Tahun</div>
+            <p class="text-[11px] text-slate-500 mt-1">Hanya dari uang sewa (belum termasuk kenaikan harga unit).</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" id="roi-cashflow-card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Jika KPA: Sisa Nombok / Bln</div>
+            <div class="text-2xl font-extrabold mt-1.5" id="roi-nombok">Rp 0</div>
+            <p class="text-[11px] text-slate-500 mt-1" id="roi-nombok-sub"></p>
+          </div>
+        </div>
+
+        <!-- Penjelasan Bahasa Keluarga (Analogi Mudah Dimengerti) -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1.5" id="roi-family-story"></div>
+        </div>
+
+        <!-- Perbandingan Mudah Dimengerti: Grafik + Tabel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Grafik Perbandingan Pendapatan Bulanan -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col">
+            <div class="mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-navy-800">Uang Masuk per Bulan (Modal Sama)</h3>
+              <p class="text-xs text-slate-500 mt-0.5" id="roi-chart-sub">Jika modal sebesar Harga Cash ditaruh di instrumen berbeda.</p>
+            </div>
+            <div class="relative flex-1 min-h-[240px] w-full">
+              <canvas id="roiCompareChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Tabel Perbandingan Awam -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-slate-200 bg-slate-50">
+              <h3 class="text-sm sm:text-base font-bold text-navy-800">Perbandingan Sederhana: Taruh Uang di Mana?</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Perbandingan langsung hasil tunai & karakter risiko dengan modal sebesar <strong>Harga Cash Unit</strong>.</p>
+            </div>
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-50/70 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <tr>
+                    <th class="py-3 px-3.5 font-bold">Pilihan Investasi</th>
+                    <th class="py-3 px-3 text-right font-bold">Return / Thn</th>
+                    <th class="py-3 px-3 text-right font-bold">Uang Masuk / Bln</th>
+                    <th class="py-3 px-3.5 font-bold">Plus & Minus Sederhana</th>
+                  </tr>
+                </thead>
+                <tbody id="roi-benchmark-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catatan Jujur / Realistis -->
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Catatan Realistis untuk Diskusi Keluarga:</strong> Klaim ROI 8% dari pihak apartemen umumnya adalah <strong>hitungan kotor (Gross Yield)</strong> sebelum dipotong biaya <strong>IPL/Service Charge, Pajak Sewa (PPh Final 10%), biaya isi perabot (furnish), & potensi unit kosong</strong> saat pergantian penyewa. Gunakan tombol <em>"Bersih (-20% Biaya)"</em> di kanan atas untuk melihat skenario yang lebih aman dan realistis.
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 6. ACCORDION CHECKLIST DOKUMEN KPA ==================== -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none print-break-inside-avoid">
       <button
@@ -506,7 +624,6 @@
     };
 
     const MAX_DEVELOPER_TENOR = 15;
-    const ALL_TENORS = [5, 10, 15];
 
     // 4. STATE APLIKASI
     const state = {
@@ -538,6 +655,10 @@
       maybankRegFix: 6.00,
       maybankRegFloat: 10.50,
 
+      // ROI Simulation
+      roiRate: 8.0,
+      roiMode: 'gross', // 'gross' or 'net'
+
       // Table
       tableView: 'yearly',
       tableYearFilter: '1'
@@ -546,6 +667,7 @@
     let monthlyChartInstance = null;
     let totalCostChartInstance = null;
     let compareChartInstance = null;
+    let roiCompareChartInstance = null;
 
     // 5. TOAST HELPER
     function showToast(message) {
@@ -564,9 +686,12 @@
     // 6. FORMATTERS
     const formatRp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
     const formatShortRp = (n) => {
-      if (n >= 1e9) return 'Rp ' + (n / 1e9).toFixed(2).replace('.', ',') + ' M';
-      if (n >= 1e6) return 'Rp ' + (n / 1e6).toFixed(2).replace('.', ',') + ' Jt';
-      return formatRp(n);
+      const abs = Math.abs(n);
+      const sign = n < 0 ? '-' : '';
+      if (abs >= 1e9) return sign + 'Rp ' + (abs / 1e9).toFixed(2).replace('.', ',') + ' M';
+      if (abs >= 1e6) return sign + 'Rp ' + (abs / 1e6).toFixed(2).replace('.', ',') + ' Jt';
+      if (abs >= 1e3) return sign + 'Rp ' + Math.round(abs / 1e3).toLocaleString('id-ID') + ' rb';
+      return sign + formatRp(abs);
     };
     const formatRate = (r) => (r * 100).toFixed(2).replace('.', ',') + '%';
 
@@ -603,7 +728,6 @@
     }
 
     function enforceConstraints(notify = false) {
-      // 1. Auto-snap Tenor
       const { min, max } = getSchemeTenorBounds(state.bank, getActiveScheme());
       if (state.tenorYears < min) {
         state.tenorYears = min;
@@ -613,7 +737,6 @@
         if (notify) showToast(`Tenor otomatis disesuaikan ke ${max} tahun sesuai batas maksimal apartemen.`);
       }
 
-      // 2. Auto-snap DP 0% -> 5% khusus Maybank Akubisa
       if (state.bank === 'maybank' && state.maybankScheme === 'akubisa' && state.dpMode === '0') {
         state.dpMode = '5';
         if (notify) showToast('Maybank Akubisa mensyaratkan DP minimal 5%. DP otomatis disesuaikan ke 5%.');
@@ -1024,7 +1147,6 @@
     function updateControlStyles() {
       const theme = BANK_THEME[state.bank];
 
-      // Unit buttons
       document.querySelectorAll('.unit-btn').forEach(btn => {
         const active = btn.dataset.unit === state.unitId;
         const check = btn.querySelector('.unit-check');
@@ -1039,7 +1161,6 @@
         }
       });
 
-      // DP buttons
       document.querySelectorAll('.dp-btn').forEach(btn => {
         const active = btn.dataset.dp === state.dpMode;
         btn.className = active
@@ -1047,7 +1168,6 @@
           : 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-500 hover:text-slate-800 transition cursor-pointer';
       });
 
-      // Bank buttons with bank-specific accent colors
       document.querySelectorAll('.bank-btn').forEach(btn => {
         const b = btn.dataset.bank;
         const active = b === state.bank;
@@ -1063,7 +1183,6 @@
         }
       });
 
-      // Tenor buttons with strict validation & reason label
       const { min, max } = getSchemeTenorBounds(state.bank, getActiveScheme());
       document.getElementById('tenor-range-badge').textContent = min === max ? `Khusus ${min} Thn` : `Valid: ${min}–${max} Thn`;
 
@@ -1087,7 +1206,6 @@
         }
       });
 
-      // Table view tabs
       const btnY = document.getElementById('btn-table-yearly');
       const btnM = document.getElementById('btn-table-monthly');
       const yf = document.getElementById('year-filter');
@@ -1099,6 +1217,17 @@
         btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer';
         btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer';
         yf.classList.remove('hidden');
+      }
+
+      // ROI Gross vs Net button styles
+      const btnGross = document.getElementById('btn-roi-gross');
+      const btnNet = document.getElementById('btn-roi-net');
+      if (state.roiMode === 'gross') {
+        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition cursor-pointer';
+        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/80 hover:bg-white/20 transition cursor-pointer';
+      } else {
+        btnNet.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-bold bg-white text-navy-900 shadow-sm transition cursor-pointer';
+        btnGross.className = 'flex-1 py-1.5 px-2 rounded-lg text-[11px] font-semibold bg-white/10 text-white/80 hover:bg-white/20 transition cursor-pointer';
       }
     }
 
@@ -1118,6 +1247,8 @@
       const compareView = document.getElementById('compare-banks-view');
       const timelineBox = document.getElementById('timeline-info-box');
 
+      let activeSimForRoi = null;
+
       if (state.bank === 'compare') {
         singleView.classList.add('hidden');
         compareView.classList.remove('hidden');
@@ -1125,21 +1256,20 @@
         timelineBox.innerHTML = `<strong>Mode Komparasi Tenor ${state.tenorYears} Tahun:</strong> Membandingkan skema unggulan yang valid dari BRI, BNI, BSI, dan Maybank secara bersamaan.`;
         document.getElementById('print-selection-summary').textContent =
           `Komparasi 4 Bank • ${unit.name} • Tenor ${state.tenorYears} Thn • Plafon ${formatRp(plafond)}`;
-        renderCompare4Banks(unit, totalUpfrontDP, plafond);
+        activeSimForRoi = renderCompare4Banks(unit, totalUpfrontDP, plafond);
       } else {
         compareView.classList.add('hidden');
         singleView.classList.remove('hidden');
 
         const sim = simulateBank(state.bank, plafond, state.tenorYears);
+        activeSimForRoi = sim;
         const totalDanaAwal = totalUpfrontDP + sim.totalBankFees;
         const grandTotal = totalDanaAwal + sim.totalPaid;
         const diffCash = grandTotal - unit.cashPrice;
 
-        // Timeline Box
         timelineBox.className = `mt-3 rounded-xl border ${theme.border} ${theme.bgSoft} p-3 text-xs text-slate-800 space-y-1`;
         timelineBox.innerHTML = sim.timelineHtml;
 
-        // KPI Cards
         document.getElementById('kpi-card-1').className = `bg-white rounded-2xl border-2 ${theme.border} p-4 shadow-sm print-shadow-none print-break-inside-avoid`;
         const kpi1Val = document.getElementById('kpi-yr1');
         kpi1Val.className = `text-xl font-extrabold mt-1.5 ${theme.text}`;
@@ -1162,7 +1292,6 @@
         document.getElementById('print-selection-summary').textContent =
           `${BANK_INFO[state.bank].name} (${sim.schemeLabel}) • ${unit.name} • Tenor ${state.tenorYears} Thn • Plafon ${formatRp(plafond)}`;
 
-        // Special Banner
         const banner = document.getElementById('special-highlight-banner');
         if (sim.isBebasBunga) {
           banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex items-start gap-3 print-break-inside-avoid text-xs sm:text-sm';
@@ -1174,7 +1303,6 @@
           banner.className = 'hidden';
         }
 
-        // Fee Breakdown
         document.getElementById('fee-breakdown-list').innerHTML = `
           <div class="flex justify-between"><span class="text-slate-500">Harga KPA Unit</span><span class="font-semibold">${formatRp(unit.kpaPrice)}</span></div>
           <div class="flex justify-between"><span class="text-slate-500">Uang Muka (BF + DP)</span><span class="font-semibold text-emerald-700">${formatRp(totalUpfrontDP)}</span></div>
@@ -1187,7 +1315,6 @@
         `;
         document.getElementById('brochure-ref-box').innerHTML = `<strong>Referensi Brosur Sales (${unit.shortName}):</strong><br/>${unit.brochureRef}`;
 
-        // Bank Regs
         const info = BANK_INFO[state.bank];
         document.getElementById('reg-bank-title').textContent = info.name;
         document.getElementById('reg-bank-grid').innerHTML = `
@@ -1200,6 +1327,9 @@
         renderSingleCharts(unit, totalUpfrontDP, plafond, sim, theme.hex);
         renderAmortizationTable(sim);
       }
+
+      // Render ROI & Perbandingan Investasi
+      renderROISection(unit, activeSimForRoi);
 
       lucide.createIcons();
     }
@@ -1337,21 +1467,22 @@
       document.getElementById('compare-subtitle').textContent =
         `${unit.name} • Tenor ${t} Tahun (${t * 12} Bulan) • Plafon ${formatRp(plafond)} • Uang Muka ${formatRp(totalUpfrontDP)}`;
 
-      // Tentukan skema representatif yang valid per bank (maks 15 thn)
       const specs = [
-        { bank: 'bri',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: t >= 15 ? 'berjenjang_15' : t >= 10 ? 'berjenjang_10' : 'fixed_all' },
-        { bank: 'bni',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: 'fix3' },
-        { bank: 'bsi',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: 'mmq' },
-        { bank: 'maybank', available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: t >= 10 ? 'akubisa' : 'reguler' }
+        { bank: 'bri',     scheme: t >= 15 ? 'berjenjang_15' : t >= 10 ? 'berjenjang_10' : 'fixed_all' },
+        { bank: 'bni',     scheme: 'fix3' },
+        { bank: 'bsi',     scheme: 'mmq' },
+        { bank: 'maybank', scheme: t >= 10 ? 'akubisa' : 'reguler' }
       ];
 
-      const validSims = specs.filter(s => s.available).map(s => simulateBank(s.bank, plafond, t, s.scheme));
+      const validSims = specs.map(s => simulateBank(s.bank, plafond, t, s.scheme));
       const minGrand = Math.min(...validSims.map(r => totalUpfrontDP + r.totalBankFees + r.totalPaid));
+      let cheapestSim = validSims[0];
 
       document.getElementById('compare-4banks-tbody').innerHTML = specs.map(s => {
         const r = validSims.find(x => x.bank === s.bank);
         const grand = totalUpfrontDP + r.totalBankFees + r.totalPaid;
         const isCheapest = grand === minGrand;
+        if (isCheapest) cheapestSim = r;
         return `
           <tr class="${isCheapest ? 'bg-emerald-50/60' : 'hover:bg-slate-50'}">
             <td class="py-4 px-4">
@@ -1370,7 +1501,6 @@
         `;
       }).join('');
 
-      // Grafik Komparasi
       const labels = Array.from({ length: t }, (_, i) => `Th ${i + 1}`);
       const ctx = document.getElementById('compareChart').getContext('2d');
       if (compareChartInstance) compareChartInstance.destroy();
@@ -1402,9 +1532,169 @@
           }
         }
       });
+
+      return cheapestSim;
     }
 
-    // 17. EVENT LISTENERS
+    // 17. RENDER SECTION ROI & PERBANDINGAN INVESTASI
+    function renderROISection(unit, activeSim) {
+      const baseCapital = unit.cashPrice;
+      const grossRate = state.roiRate / 100;
+      const effectiveRate = state.roiMode === 'net' ? grossRate * 0.80 : grossRate;
+      const modeLabel = state.roiMode === 'net' ? 'Estimasi Bersih (-20% Biaya)' : 'Kotor (Klaim Brosur)';
+
+      const annualRent = baseCapital * effectiveRate;
+      const monthlyRent = annualRent / 12;
+      const paybackYears = effectiveRate > 0 ? (1 / effectiveRate) : 0;
+
+      // Benchmark Rates (Net to pocket)
+      const depositoNetRate = 0.035 * 0.80; // 3.5% gross - 20% pajak = 2.8% net
+      const sbnNetRate = 0.060 * 0.90;      // 6.0% gross - 10% pajak = 5.4% net
+      const depositoMonthly = (baseCapital * depositoNetRate) / 12;
+      const sbnMonthly = (baseCapital * sbnNetRate) / 12;
+      const emasYearlyAvg = baseCapital * 0.085; // ~8.5% historis (no monthly cashflow)
+
+      // Update Header & Badge
+      document.getElementById('roi-slider-badge').textContent = state.roiRate.toFixed(1).replace('.', ',') + '%';
+      document.getElementById('roi-header-subtitle').innerHTML =
+        `Basis modal <strong>${unit.shortName} (Cash ${formatRp(baseCapital)})</strong> • Mode: <strong>${modeLabel} (${(effectiveRate * 100).toFixed(1).replace('.', ',')}% / thn)</strong>.`;
+      document.getElementById('roi-chart-sub').textContent =
+        `Simulasi modal ${formatShortRp(baseCapital)} (${unit.shortName}) ditempatkan di berbagai instrumen.`;
+
+      // Update 4 Cards
+      document.getElementById('roi-monthly-income').textContent = formatRp(monthlyRent);
+      document.getElementById('roi-monthly-sub').textContent =
+        state.roiMode === 'net'
+          ? `Setara ${(effectiveRate * 100).toFixed(1).replace('.', ',')}% bersih/thn setelah estimasi biaya`
+          : `Setara ${state.roiRate.toFixed(1).replace('.', ',')}% kotor/thn dari harga Cash`;
+
+      document.getElementById('roi-yearly-income').textContent = formatRp(annualRent);
+      document.getElementById('roi-yearly-sub').textContent = `Akumulasi 10 tahun: ~${formatShortRp(annualRent * 10)}`;
+
+      document.getElementById('roi-payback').textContent = `${paybackYears.toFixed(1).replace('.', ',')} Tahun`;
+
+      // Card 4: Cashflow KPA (Sisa Nombok)
+      const kpaYr1 = activeSim ? activeSim.yr1Monthly : 0;
+      const nombok = kpaYr1 - monthlyRent;
+      const nombokEl = document.getElementById('roi-nombok');
+      const nombokSub = document.getElementById('roi-nombok-sub');
+      const bankTag = activeSim ? activeSim.bank.toUpperCase() : 'KPA';
+
+      if (nombok <= 0) {
+        nombokEl.className = 'text-2xl font-extrabold text-emerald-600 mt-1.5';
+        nombokEl.textContent = `+${formatRp(Math.abs(nombok))}`;
+        nombokSub.innerHTML = `<strong>Surplus!</strong> Uang sewa menutup penuh cicilan Thn 1 ${bankTag} (${formatShortRp(kpaYr1)}/bln).`;
+      } else {
+        nombokEl.className = 'text-2xl font-extrabold text-rose-600 mt-1.5';
+        nombokEl.textContent = formatRp(nombok);
+        nombokSub.innerHTML = `Cicilan Thn 1 ${bankTag} (${formatShortRp(kpaYr1)}) dikurangi sewa (${formatShortRp(monthlyRent)}).`;
+      }
+
+      // Family-friendly Narrative Analogy
+      const vsDepositoX = (monthlyRent / depositoMonthly).toFixed(1).replace('.', ',');
+      const diffSbn = monthlyRent - sbnMonthly;
+      const diffSbnText = diffSbn >= 0
+        ? `<strong>${formatRp(diffSbn)}/bulan lebih tinggi</strong> daripada kupon bersih SBN Ritel (${formatRp(sbnMonthly)}/bln)`
+        : `<strong>${formatRp(Math.abs(diffSbn))}/bulan lebih rendah</strong> daripada kupon bersih SBN Ritel (${formatRp(sbnMonthly)}/bln)`;
+
+      const kpaStory = nombok <= 0
+        ? `Jika diambil via KPA ${bankTag} (${state.tenorYears} thn), uang sewa di tahun pertama <strong>sudah cukup menutup cicilan bulanan</strong> bahkan sisa <strong>${formatRp(Math.abs(nombok))}/bulan</strong>.`
+        : `Jika diambil via KPA ${bankTag} (${state.tenorYears} thn), uang sewa bisa membantu membayar sekitar <strong>${Math.min(100, Math.round((monthlyRent / kpaYr1) * 100))}%</strong> dari cicilan tahun pertama — sehingga keluarga cukup menambah ("nombok") <strong>${formatRp(nombok)}/bulan</strong>.`;
+
+      document.getElementById('roi-family-story').innerHTML = `
+        <div class="font-bold text-navy-800 text-sm">Ringkasan Mudah untuk Diskusi Keluarga:</div>
+        <p>Dengan modal seharga <strong>${unit.shortName} (${formatRp(baseCapital)})</strong>, skenario sewa <strong>${(effectiveRate * 100).toFixed(1).replace('.', ',')}%/tahun (${state.roiMode === 'net' ? 'bersih' : 'kotor'})</strong> menghasilkan uang masuk sekitar <strong>${formatRp(monthlyRent)} per bulan</strong>. Angka ini sekitar <strong>${vsDepositoX}x lipat</strong> dari bunga bersih Deposito Bank BUMN (${formatRp(depositoMonthly)}/bln), dan ${diffSbnText}.</p>
+        <p>${kpaStory} Namun perlu diingat, beda dengan Deposito/SBN yang langsung cair tiap bulan, hasil apartemen sangat bergantung pada <strong>keterisian penyewa</strong>.</p>
+      `;
+
+      // Benchmark Table
+      const benchmarks = [
+        {
+          name: `Apartemen Skyhouse (${state.roiMode === 'net' ? 'Net' : 'Gross'})`,
+          highlight: true,
+          rateText: `${(effectiveRate * 100).toFixed(1).replace('.', ',')}%`,
+          monthlyText: formatRp(monthlyRent),
+          prosCons: `<span class="text-emerald-700 font-semibold">+</span> Ada aset fisik & potensi harga naik.<br/><span class="text-rose-600 font-semibold">-</span> Harus cari penyewa, ada biaya IPL & rawat unit.`
+        },
+        {
+          name: 'SBN Ritel (ORI / Sukuk Ritel)',
+          highlight: false,
+          rateText: '~5,4% net',
+          monthlyText: formatRp(sbnMonthly),
+          prosCons: `<span class="text-emerald-700 font-semibold">+</span> Dijamin negara 100%, transfer rutin tiap bulan.<br/><span class="text-rose-600 font-semibold">-</span> Modal tidak berkembang (tetap utuh saat jatuh tempo).`
+        },
+        {
+          name: 'Deposito Bank BUMN',
+          highlight: false,
+          rateText: '~2,8% net',
+          monthlyText: formatRp(depositoMonthly),
+          prosCons: `<span class="text-emerald-700 font-semibold">+</span> Paling aman & mudah dicairkan kapan saja.<br/><span class="text-rose-600 font-semibold">-</span> Bunga kecil (potong pajak 20%), kalah oleh inflasi.`
+        },
+        {
+          name: 'Emas Batangan (Antam)',
+          highlight: false,
+          rateText: '~8–10%*',
+          monthlyText: 'Rp 0 / bln',
+          prosCons: `<span class="text-emerald-700 font-semibold">+</span> Mudah dijual, rata-rata naik ~${formatShortRp(emasYearlyAvg)}/thn.<br/><span class="text-rose-600 font-semibold">-</span> Tidak ada uang bulanan (untung baru terasa saat dijual).`
+        }
+      ];
+
+      document.getElementById('roi-benchmark-tbody').innerHTML = benchmarks.map(b => `
+        <tr class="${b.highlight ? 'bg-emerald-50/70' : 'hover:bg-slate-50'}">
+          <td class="py-3 px-3.5 font-bold ${b.highlight ? 'text-emerald-900' : 'text-navy-800'}">
+            ${b.name}
+            ${b.highlight ? '<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[9px] uppercase">Target</span>' : ''}
+          </td>
+          <td class="py-3 px-3 text-right font-bold ${b.highlight ? 'text-emerald-700' : 'text-slate-700'}">${b.rateText}</td>
+          <td class="py-3 px-3 text-right font-extrabold ${b.highlight ? 'text-emerald-700' : 'text-navy-800'}">${b.monthlyText}</td>
+          <td class="py-3 px-3.5 text-[11px] text-slate-600 leading-snug">${b.prosCons}</td>
+        </tr>
+      `).join('');
+
+      // ROI Comparison Bar Chart
+      const ctxRoi = document.getElementById('roiCompareChart').getContext('2d');
+      if (roiCompareChartInstance) roiCompareChartInstance.destroy();
+      roiCompareChartInstance = new Chart(ctxRoi, {
+        type: 'bar',
+        data: {
+          labels: ['Skyhouse\n(Sewa)', 'SBN Ritel\n(Bersih)', 'Deposito\nBUMN', 'Emas\n(Tunai/Bln)'],
+          datasets: [{
+            label: 'Uang Masuk / Bulan',
+            data: [Math.round(monthlyRent), Math.round(sbnMonthly), Math.round(depositoMonthly), 0],
+            backgroundColor: ['#059669', '#1d4ed8', '#64748b', '#d97706'],
+            borderRadius: 8,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (c) => c.dataIndex === 3
+                  ? 'Rp 0 / bln (keuntungan berupa kenaikan harga emas)'
+                  : `Estimasi: ${formatRp(c.raw)} / bln`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: v => formatShortRp(v), font: { size: 11 } },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    // 18. EVENT LISTENERS
     document.querySelectorAll('.unit-btn').forEach(btn => {
       btn.addEventListener('click', () => { state.unitId = btn.dataset.unit; renderAll(); });
     });
@@ -1434,6 +1724,20 @@
     document.getElementById('btn-table-yearly').addEventListener('click', () => { state.tableView = 'yearly'; renderAll(); });
     document.getElementById('btn-table-monthly').addEventListener('click', () => { state.tableView = 'monthly'; renderAll(); });
     document.getElementById('year-filter').addEventListener('change', (e) => { state.tableYearFilter = e.target.value; renderAll(); });
+
+    // ROI Listeners
+    document.getElementById('ctrl-roi-rate').addEventListener('input', (e) => {
+      state.roiRate = Number(e.target.value);
+      renderAll();
+    });
+    document.getElementById('btn-roi-gross').addEventListener('click', () => {
+      state.roiMode = 'gross';
+      renderAll();
+    });
+    document.getElementById('btn-roi-net').addEventListener('click', () => {
+      state.roiMode = 'net';
+      renderAll();
+    });
 
     // Accordion Checklist Dokumen
     document.getElementById('doc-accordion-btn').addEventListener('click', () => {
