@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herti Family • Laporan Simulasi KPA Skyhouse Alam Sutera</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f4f8',
+              100: '#d9e2ec',
+              600: '#243b53',
+              700: '#102a43',
+              800: '#0b1e33',
+              900: '#071424',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js & Lucide Icons via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    input[type="range"] { accent-color: #0f172a; }
+
+    @media print {
+      body { background-color: #ffffff !important; font-size: 11px !important; }
+      .no-print { display: none !important; }
+      .print-break-inside-avoid { break-inside: avoid; }
+      .print-shadow-none { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      #doc-accordion-content { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-navy-800 text-xs font-semibold tracking-wide mb-2">
+            <i data-lucide="home" class="w-3.5 h-3.5 text-emerald-600"></i>
+            <span>Herti Family • Laporan Simulasi KPA Skyhouse Alam Sutera</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-800 tracking-tight">
+            Simulasi KPA Multi-Bank
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            Validasi ketat skema resmi <strong>BRI, BNI, BSI, & Maybank</strong> dengan batas tenor <strong>maksimal 15 tahun</strong> sesuai ketentuan apartemen (mengacu PADG BI No. 30/2025).
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 no-print">
+          <button
+            onclick="window.print()"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+          >
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 1. PANEL KONTROL UTAMA -->
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5 no-print">
+
+      <!-- Baris 1: Pilih Unit & Pilih DP -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Unit -->
+        <div class="lg:col-span-7">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            1. Pilih Unit Penawaran
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-unit="studio" class="unit-btn text-left p-3.5 rounded-xl border-2 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wide">Opsi 1 • Unit Studio</span>
+                <span class="unit-check w-4 h-4 rounded-full flex items-center justify-center"></span>
+              </div>
+              <div class="text-base font-extrabold mt-1">KPA Rp 473.083.000</div>
+              <div class="text-xs opacity-75 mt-0.5">Cash Rp 426.201.000 • UM Brosur Rp 47,31 Jt</div>
+            </button>
+
+            <button type="button" data-unit="2br" class="unit-btn text-left p-3.5 rounded-xl border-2 transition cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wide">Opsi 2 • Unit 2BR (2 Bedroom)</span>
+                <span class="unit-check w-4 h-4 rounded-full flex items-center justify-center"></span>
+              </div>
+              <div class="text-base font-extrabold mt-1">KPA Rp 877.100.000</div>
+              <div class="text-xs opacity-75 mt-0.5">Cash Rp 790.180.000 • UM Brosur Rp 87,70 Jt</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- DP -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+              2. Uang Muka (DP) • LTV BI s.d. 100%
+            </label>
+            <span class="text-[11px] font-bold text-navy-800 bg-slate-100 px-2 py-0.5 rounded-md" id="dp-plafon-preview">Plafon: Rp 0</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5 bg-slate-100 p-1 rounded-xl">
+            <button type="button" data-dp="brochure" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">Brosur</button>
+            <button type="button" data-dp="0" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">0%</button>
+            <button type="button" data-dp="5" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">5%</button>
+            <button type="button" data-dp="10" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">10%</button>
+            <button type="button" data-dp="20" class="dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-semibold transition cursor-pointer">20%</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5" id="dp-helper-text"></p>
+        </div>
+      </div>
+
+      <!-- Baris 2: Pilih Bank -->
+      <div class="pt-4 border-t border-slate-100">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          3. Pilih Bank atau Mode Komparasi
+        </label>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <button type="button" data-bank="bri" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sm">BRI</div>
+            <div class="text-[11px] opacity-80">KPP Exclusive • Maks 15 Thn</div>
+          </button>
+          <button type="button" data-bank="bni" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sm">BNI</div>
+            <div class="text-[11px] opacity-80">BNI Griya • Maks 15 Thn</div>
+          </button>
+          <button type="button" data-bank="bsi" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sm">BSI</div>
+            <div class="text-[11px] opacity-80">Syariah • 0% Provisi</div>
+          </button>
+          <button type="button" data-bank="maybank" class="bank-btn p-3 rounded-xl border-2 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sm">Maybank</div>
+            <div class="text-[11px] opacity-80">Akubisa & Bebas Bunga</div>
+          </button>
+          <button type="button" data-bank="compare" class="bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 text-left transition cursor-pointer">
+            <div class="font-extrabold text-sm flex items-center gap-1.5">
+              <i data-lucide="columns-3" class="w-4 h-4"></i>
+              <span>Bandingkan</span>
+            </div>
+            <div class="text-[11px] opacity-80">Head-to-Head 4 Bank</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Baris 3: Skema Bank & Tenor dengan Validasi Ketat (Maks 15 Tahun) -->
+      <div class="pt-4 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Sub-Skema Bank -->
+        <div class="lg:col-span-6" id="bank-subscheme-wrapper">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+            4. Skema & Parameter Bank
+          </label>
+          <div id="bank-subscheme-controls" class="space-y-3"></div>
+        </div>
+
+        <!-- Tenor -->
+        <div class="lg:col-span-6">
+          <div class="flex items-center justify-between mb-2">
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+              5. Jangka Waktu (Tenor) • Maks. 15 Thn
+            </label>
+            <span class="text-[11px] font-semibold text-slate-500" id="tenor-range-badge">Valid: 5–15 Thn</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5" id="tenor-selector">
+            <button type="button" data-tenor="5" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
+            <button type="button" data-tenor="10" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
+            <button type="button" data-tenor="15" class="tenor-btn py-2.5 px-2 rounded-xl border text-center transition"></button>
+          </div>
+
+          <!-- KOTAK TIMELINE BUNGA & KETERANGAN SKEMA -->
+          <div id="timeline-info-box" class="mt-3 rounded-xl border p-3.5 text-xs space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Print-only Active Selection Banner -->
+    <div class="hidden print:block bg-slate-100 border border-slate-300 rounded-xl p-3 text-sm font-semibold text-navy-800" id="print-selection-summary"></div>
+
+    <!-- ==================== VIEW A: SIMULASI SINGLE BANK ==================== -->
+    <div id="single-bank-view" class="space-y-6">
+
+      <!-- 2. KARTU RINGKASAN UTAMA (5 KARTU) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div class="bg-white rounded-2xl border-2 p-4 shadow-sm print-shadow-none print-break-inside-avoid" id="kpi-card-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cicilan Bulan 1</div>
+          <div class="text-xl font-extrabold mt-1.5" id="kpi-yr1">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1" id="kpi-yr1-sub"></p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Cicilan Puncak / Bln</div>
+          <div class="text-xl font-extrabold text-navy-800 mt-1.5" id="kpi-peak">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1" id="kpi-peak-sub"></p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Dana Awal Disiapkan</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1.5" id="kpi-upfront">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1" id="kpi-upfront-sub"></p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm print-shadow-none print-break-inside-avoid">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Bunga KPA</div>
+          <div class="text-xl font-extrabold text-rose-600 mt-1.5" id="kpi-total-interest">Rp 0</div>
+          <p class="text-[11px] text-slate-500 mt-1" id="kpi-interest-sub"></p>
+        </div>
+
+        <div class="bg-navy-800 text-white rounded-2xl border border-navy-700 p-4 shadow-sm print-shadow-none print-break-inside-avoid sm:col-span-2 lg:col-span-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Total Pengeluaran</div>
+          <div class="text-xl font-extrabold text-white mt-1.5" id="kpi-grand-total">Rp 0</div>
+          <p class="text-[11px] text-emerald-300 mt-1" id="kpi-vs-cash"></p>
+        </div>
+      </section>
+
+      <!-- BANNER KHUSUS (Bebas Bunga / Akubisa) -->
+      <div id="special-highlight-banner" class="hidden rounded-2xl p-4 border print-break-inside-avoid"></div>
+
+      <!-- 3. VISUALISASI 2 GRAFIK -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-inside-avoid">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-navy-800">Tren Pengeluaran Cicilan per Tahun</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Menunjukkan lonjakan cicilan saat berganti tier bunga atau masuk Counter Rate / Floating.</p>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="monthlyChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-navy-800">Komposisi Total Pengeluaran</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Perbandingan Harga Cash vs KPA (Uang Muka & Biaya Bank, Pokok, & Total Bunga).</p>
+          </div>
+          <div class="relative h-72 sm:h-80 w-full">
+            <canvas id="totalCostChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. RINCIAN BIAYA AWAL & REGULASI BANK -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 print-break-inside-avoid">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none space-y-4">
+          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2">
+            <i data-lucide="receipt" class="w-4 h-4 text-slate-600"></i>
+            <span>Rincian Dana Awal & Biaya Bank</span>
+          </h3>
+          <div class="space-y-2 text-xs sm:text-sm" id="fee-breakdown-list"></div>
+          <div class="pt-3 border-t border-slate-200 text-xs text-slate-500" id="brochure-ref-box"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none space-y-4">
+          <h3 class="text-base font-bold text-navy-800 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-slate-600"></i>
+            <span id="reg-bank-title">Ketentuan & Regulasi Bank</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm" id="reg-bank-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. TABEL AMORTISASI -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+        <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy-800 flex items-center gap-2">
+              <i data-lucide="table-2" class="w-5 h-5 text-slate-600"></i>
+              <span>Tabel Amortisasi Pinjaman</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Anuitas (PMT) dihitung ulang otomatis setiap pergantian tier bunga.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl">
+              <button type="button" id="btn-table-yearly" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan per Tahun</button>
+              <button type="button" id="btn-table-monthly" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Detail per Bulan</button>
+            </div>
+            <select id="year-filter" class="hidden px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer"></select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar max-h-[440px]">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200">
+              <tr class="text-[11px] font-bold uppercase tracking-wider text-slate-500" id="amort-thead-row"></tr>
+            </thead>
+            <tbody id="amortization-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW B: TAB BANDINGKAN 4 BANK ==================== -->
+    <div id="compare-banks-view" class="hidden space-y-6">
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none">
+        <div class="p-5 border-b border-slate-200 bg-navy-800 text-white">
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <i data-lucide="columns-3" class="w-5 h-5 text-emerald-400"></i>
+            <span>Komparasi Head-to-Head 4 Bank</span>
+          </h2>
+          <p class="text-xs text-slate-300 mt-1" id="compare-subtitle"></p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-600">
+              <tr>
+                <th class="py-3.5 px-4 font-bold">Bank & Skema Representatif</th>
+                <th class="py-3.5 px-4 text-right font-bold">Cicilan Awal / Bln</th>
+                <th class="py-3.5 px-4 text-right font-bold">Cicilan Puncak / Bln</th>
+                <th class="py-3.5 px-4 text-right font-bold">Biaya Awal Bank</th>
+                <th class="py-3.5 px-4 text-right font-bold">Total Bunga</th>
+                <th class="py-3.5 px-4 text-right font-bold">Total Pengeluaran (+UM)</th>
+              </tr>
+            </thead>
+            <tbody id="compare-4banks-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div class="p-4 bg-slate-50 border-t border-slate-200 text-xs text-slate-500">
+          * Tenor KPA dibatasi <strong>maksimal 15 tahun</strong> sesuai ketentuan pihak apartemen Skyhouse Alam Sutera.
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-shadow-none print-break-inside-avoid">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-navy-800">Grafik Tren Cicilan Bulanan: BRI vs BNI vs BSI vs Maybank</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Membandingkan beban angsuran per tahun pada tenor terpilih.</p>
+        </div>
+        <div class="relative h-80 w-full">
+          <canvas id="compareChart"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 6. ACCORDION CHECKLIST DOKUMEN KPA ==================== -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-shadow-none print-break-inside-avoid">
+      <button
+        type="button"
+        id="doc-accordion-btn"
+        class="w-full p-5 flex items-center justify-between text-left hover:bg-slate-50 transition cursor-pointer"
+      >
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-slate-100 text-navy-800 flex items-center justify-center">
+            <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-navy-800">Checklist Dokumen KPA & Catatan Penting (SLIK OJK & Biaya Akad)</h2>
+            <p class="text-xs text-slate-500">Klik untuk membuka / menutup daftar berkas pengajuan KPA.</p>
+          </div>
+        </div>
+        <i data-lucide="chevron-down" id="doc-accordion-icon" class="w-5 h-5 text-slate-400 transition-transform"></i>
+      </button>
+
+      <div id="doc-accordion-content" class="hidden px-5 pb-5 pt-1 border-t border-slate-100 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm pt-3">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+            <div class="font-bold text-navy-800">1. Dokumen Identitas</div>
+            <ul class="space-y-1 text-slate-600 list-disc list-inside">
+              <li>Fotokopi e-KTP pemohon & pasangan</li>
+              <li>Kartu Keluarga (KK) & NPWP pribadi</li>
+              <li>Akta Nikah / Cerai / Perjanjian Pranikah</li>
+              <li>Pas foto terbaru pemohon & pasangan</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+            <div class="font-bold text-navy-800">2. Dokumen Penghasilan</div>
+            <ul class="space-y-1 text-slate-600 list-disc list-inside">
+              <li><strong>Karyawan:</strong> SK Kerja, slip gaji 1–3 bln, rek. koran 3 bln</li>
+              <li><strong>Wiraswasta/Prof.:</strong> Rek. koran 3–6 bln, SPT Tahunan / lap. keuangan 1–2 thn, SIUP/NIB/Akta atau SIP</li>
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-2">
+            <div class="font-bold text-navy-800">3. Dokumen Agunan (Apartemen)</div>
+            <ul class="space-y-1 text-slate-600 list-disc list-inside">
+              <li><strong>Unit Baru (Primary):</strong> Surat Pemesanan Unit (SPU) / PPJB dari Skyhouse</li>
+              <li><strong>Unit Bekas (Secondary):</strong> SHM Sarusun, IMB/PBG, AJB, bukti lunas PBB terakhir</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900 flex items-start gap-3">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Catatan SLIK OJK & Biaya Akad:</strong> Pastikan riwayat kredit SLIK OJK berstatus <strong>Kolektibilitas 1 (Lancar)</strong> tanpa tunggakan kartu kredit/paylater. Siapkan dana di luar plafon untuk <strong>Biaya Akad</strong> (Notaris/AJB/APHT, BPHTB, Asuransi Jiwa & Kebakaran) — kecuali skema <strong>BSI</strong> yang mengizinkan biaya notaris & asuransi diangsur sepanjang tenor.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center">
+      <p class="text-xs text-slate-500">
+        Disiapkan untuk diskusi keluarga <strong class="text-navy-800">Herti Family</strong> • Skyhouse Alam Sutera (Maks. Tenor 15 Thn) • Mengacu PADG BI No. 30/2025 & regulasi KPA BRI, BNI, BSI, Maybank.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // 1. DATA UNIT AKURAT
+    const UNITS = {
+      studio: {
+        id: 'studio',
+        name: 'Opsi 1: Unit Studio',
+        shortName: 'Unit Studio',
+        cashPrice: 426201000,
+        kpaPrice: 473083000,
+        bookingFee: 20000000,
+        brochureDp: 27309000,
+        brochureRef: '5 Thn (Flat): Rp 8.634.000 • 10 Thn (Berjenjang): Rp 4.413.000 • 15 Thn (Berjenjang): Rp 3.258.000'
+      },
+      '2br': {
+        id: '2br',
+        name: 'Opsi 2: Unit 2BR (2 Bedroom)',
+        shortName: 'Unit 2BR',
+        cashPrice: 790180000,
+        kpaPrice: 877100000,
+        bookingFee: 20000000,
+        brochureDp: 67700000,
+        brochureRef: '5 Thn (Flat): Rp 16.006.000 • 10 Thn (Berjenjang): Rp 8.372.000 • 15 Thn (Berjenjang): Rp 6.243.000'
+      }
+    };
+
+    // 2. AKSEN WARNA PER BANK
+    const BANK_THEME = {
+      bri:     { hex: '#1d4ed8', bgSoft: 'bg-blue-50',    border: 'border-blue-600',    text: 'text-blue-700',    badge: 'bg-blue-100 text-blue-800' },
+      bni:     { hex: '#ea580c', bgSoft: 'bg-orange-50',  border: 'border-orange-500',  text: 'text-orange-700',  badge: 'bg-orange-100 text-orange-800' },
+      bsi:     { hex: '#059669', bgSoft: 'bg-emerald-50', border: 'border-emerald-600', text: 'text-emerald-700', badge: 'bg-emerald-100 text-emerald-800' },
+      maybank: { hex: '#d97706', bgSoft: 'bg-amber-50',   border: 'border-amber-500',   text: 'text-amber-700',   badge: 'bg-amber-100 text-amber-800' },
+      compare: { hex: '#102a43', bgSoft: 'bg-slate-100',  border: 'border-navy-800',    text: 'text-navy-800',    badge: 'bg-slate-200 text-navy-800' }
+    };
+
+    // 3. REGULASI BANK (DIBATASI MAKS 15 THN OLEH DEVELOPER)
+    const BANK_INFO = {
+      bri: {
+        name: 'BRI — KPR / KPA & Program KPP Exclusive',
+        maxTenor: 15,
+        dpNote: 'Mulai 0% (atau 1% pada program promo tertentu)',
+        usia: 'Min. 21 thn / menikah; Maks. lunas 55–65 thn',
+        syarat: 'Pegawai tetap / usaha berjalan; lokasi properti/kerja di wilayah cabang BRI',
+        keunggulan: 'Mendukung joint income, autodebet AFT/AGF, opsi Fixed All Tenor & Berjenjang KPP Exclusive'
+      },
+      bni: {
+        name: 'BNI — BNI Griya (KPA)',
+        maxTenor: 15,
+        dpNote: 'Umumnya mulai 10% (mengikuti BI / promo developer)',
+        usia: 'Min. 21 thn; Maks. lunas Karyawan 55 thn / Wiraswasta 65 thn',
+        syarat: 'Rasio Utang (DSR) ideal maks. 30%–40% penghasilan bersih; ASN/BUMN tanpa min. masa kerja',
+        keunggulan: 'SBDK KPR/KPA kompetitif (~8,50%), mendukung joint income pasangan (tenor dibatasi maks. 15 thn oleh apartemen)'
+      },
+      bsi: {
+        name: 'BSI — BSI Griya (KPA Syariah)',
+        maxTenor: 15,
+        dpNote: 'Mulai 0% (syarat & ketentuan berlaku)',
+        usia: 'Min. 21 thn / menikah; Maks. lunas Pegawai 55 thn / Profesional s.d. 70 thn',
+        syarat: 'Terbuka non-payroll, pegawai tetap min. 1 thn, wiraswasta/prof. min. 2 thn',
+        keunggulan: 'BEBAS Provisi (Rp 0), BEBAS Appraisal (< Rp 5 M), bebas denda, biaya notaris & asuransi bisa diangsur'
+      },
+      maybank: {
+        name: 'Maybank — Maybank KPR / KPA',
+        maxTenor: 15,
+        dpNote: 'Mulai 5% (program Akubisa) atau sesuai ketentuan LTV',
+        usia: 'Karyawan maks. 55 thn (50 thn Bebas Bunga); Wiraswasta maks. 65 thn (60 thn Bebas Bunga)',
+        syarat: 'Gaji min. Rp 8 Jt/bln (joint income suami-istri / anak-orang tua); DBR 35% (<20 Jt) atau 50–55% (>20 Jt)',
+        keunggulan: 'KPR Akubisa (5 thn pertama bayar bunga saja) & KPR Bebas Bunga (75% saldo tabungan potong pokok bunga)'
+      }
+    };
+
+    const MAX_DEVELOPER_TENOR = 15;
+    const ALL_TENORS = [5, 10, 15];
+
+    // 4. STATE APLIKASI
+    const state = {
+      unitId: 'studio',
+      dpMode: 'brochure',
+      bank: 'bri',
+      tenorYears: 15,
+
+      // BRI
+      briScheme: 'berjenjang_15',
+      briCounterRate: 12.75,
+      briFreeProvisi: false,
+
+      // BNI
+      bniScheme: 'fix3',
+      bniFixRate: 5.50,
+      bniFloatRate: 8.50,
+      bniAdminFee: 1000000,
+
+      // BSI
+      bsiScheme: 'mmq',
+      bsiSingleMargin: 9.00,
+
+      // Maybank
+      maybankScheme: 'akubisa',
+      maybankAkubisaFix: 6.50,
+      maybankAkubisaFloat: 10.50,
+      maybankOffsetBalance: 150000000,
+      maybankRegFix: 6.00,
+      maybankRegFloat: 10.50,
+
+      // Table
+      tableView: 'yearly',
+      tableYearFilter: '1'
+    };
+
+    let monthlyChartInstance = null;
+    let totalCostChartInstance = null;
+    let compareChartInstance = null;
+
+    // 5. TOAST HELPER
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-navy-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg border border-navy-600 flex items-center gap-2.5 transition-opacity duration-300';
+      el.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${message}</span>`;
+      container.appendChild(el);
+      lucide.createIcons({ nodes: [el] });
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3800);
+    }
+
+    // 6. FORMATTERS
+    const formatRp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+    const formatShortRp = (n) => {
+      if (n >= 1e9) return 'Rp ' + (n / 1e9).toFixed(2).replace('.', ',') + ' M';
+      if (n >= 1e6) return 'Rp ' + (n / 1e6).toFixed(2).replace('.', ',') + ' Jt';
+      return formatRp(n);
+    };
+    const formatRate = (r) => (r * 100).toFixed(2).replace('.', ',') + '%';
+
+    // 7. ATURAN MIN & MAX TENOR KETAT PER BANK & SKEMA (MAKS 15 TAHUN)
+    function getSchemeTenorBounds(bank, scheme) {
+      if (bank === 'compare') return { min: 5, max: MAX_DEVELOPER_TENOR };
+      if (bank === 'bri') {
+        switch (scheme) {
+          case 'berjenjang_10': return { min: 10, max: MAX_DEVELOPER_TENOR };
+          case 'berjenjang_15': return { min: 15, max: MAX_DEVELOPER_TENOR };
+          case 'fix3_357':      return { min: 10, max: MAX_DEVELOPER_TENOR };
+          case 'fix5_557':      return { min: 10, max: MAX_DEVELOPER_TENOR };
+          default:              return { min: 5,  max: MAX_DEVELOPER_TENOR };
+        }
+      }
+      if (bank === 'bni') {
+        return scheme === 'fix5' ? { min: 10, max: MAX_DEVELOPER_TENOR } : { min: 5, max: MAX_DEVELOPER_TENOR };
+      }
+      if (bank === 'bsi') {
+        return { min: 5, max: MAX_DEVELOPER_TENOR };
+      }
+      if (bank === 'maybank') {
+        return scheme === 'akubisa' ? { min: 10, max: MAX_DEVELOPER_TENOR } : { min: 5, max: MAX_DEVELOPER_TENOR };
+      }
+      return { min: 5, max: MAX_DEVELOPER_TENOR };
+    }
+
+    function getActiveScheme() {
+      if (state.bank === 'bri') return state.briScheme;
+      if (state.bank === 'bni') return state.bniScheme;
+      if (state.bank === 'bsi') return state.bsiScheme;
+      if (state.bank === 'maybank') return state.maybankScheme;
+      return null;
+    }
+
+    function enforceConstraints(notify = false) {
+      // 1. Auto-snap Tenor
+      const { min, max } = getSchemeTenorBounds(state.bank, getActiveScheme());
+      if (state.tenorYears < min) {
+        state.tenorYears = min;
+        if (notify) showToast(`Tenor otomatis disesuaikan ke ${min} tahun sesuai syarat minimal skema ini.`);
+      } else if (state.tenorYears > max) {
+        state.tenorYears = max;
+        if (notify) showToast(`Tenor otomatis disesuaikan ke ${max} tahun sesuai batas maksimal apartemen.`);
+      }
+
+      // 2. Auto-snap DP 0% -> 5% khusus Maybank Akubisa
+      if (state.bank === 'maybank' && state.maybankScheme === 'akubisa' && state.dpMode === '0') {
+        state.dpMode = '5';
+        if (notify) showToast('Maybank Akubisa mensyaratkan DP minimal 5%. DP otomatis disesuaikan ke 5%.');
+      }
+    }
+
+    // 8. KALKULASI PLAFON & DP
+    function getFinancingBase() {
+      const unit = UNITS[state.unitId];
+      let totalUpfrontDP = 0;
+      let dpDesc = '';
+
+      if (state.dpMode === 'brochure') {
+        totalUpfrontDP = unit.bookingFee + unit.brochureDp;
+        dpDesc = `Default brosur: BF ${formatShortRp(unit.bookingFee)} + DP ${formatShortRp(unit.brochureDp)} (~10% Harga KPA).`;
+      } else {
+        const pct = Number(state.dpMode) / 100;
+        totalUpfrontDP = Math.round(unit.kpaPrice * pct);
+        dpDesc = pct === 0
+          ? 'DP 0% (LTV 100% sesuai PADG BI No. 30/2025). Plafon = Harga KPA; Booking Fee sebagai pengurang biaya awal/refundable.'
+          : `DP ${state.dpMode}% dari Harga KPA (termasuk Booking Fee Rp 20 Jt).`;
+      }
+
+      const plafond = Math.max(0, unit.kpaPrice - totalUpfrontDP);
+      return { unit, totalUpfrontDP, plafond, dpDesc };
+    }
+
+    // 9. RUMUS ANUITAS
+    function calculatePMT(principal, annualRate, months) {
+      if (months <= 0 || principal <= 0) return 0;
+      const r = annualRate / 12;
+      if (r === 0) return principal / months;
+      const f = Math.pow(1 + r, months);
+      return principal * (r * f) / (f - 1);
+    }
+
+    // 10. MESIN SIMULASI KPA PER BANK
+    function simulateBank(bank, plafond, tenorYears, customScheme = null) {
+      const totalMonths = tenorYears * 12;
+      let balance = plafond;
+      let totalInterest = 0;
+      let totalPaid = 0;
+      let totalInterestSaved = 0;
+      const rows = [];
+
+      let provisi = 0, admin = 0, appraisal = 0;
+      let schemeLabel = '';
+      let timelineHtml = '';
+      let isAkubisa = false;
+      let isBebasBunga = false;
+
+      if (bank === 'bri') {
+        const sc = customScheme || state.briScheme;
+        provisi = state.briFreeProvisi ? 0 : Math.round(plafond * 0.01);
+        admin = Math.max(500000, Math.round(plafond * 0.001));
+        const cr = state.briCounterRate / 100;
+
+        let rateFn;
+        if (sc === 'fixed_all') {
+          const r = tenorYears <= 5 ? 0.0725 : tenorYears <= 10 ? 0.0775 : 0.08;
+          schemeLabel = `KPP Exclusive Fixed All Tenor (${formatRate(r)})`;
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Fixed <strong>${formatRate(r)}</strong> tetap dari Tahun 1 s.d. Tahun ${tenorYears} (lunas).</div>`;
+          rateFn = () => r;
+        } else if (sc === 'berjenjang_10') {
+          schemeLabel = 'KPP Exclusive Berjenjang 10 Thn';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1: 3,77% → Thn 2–3: 5,77% → Thn 4–6: 7,87% → Thn 7–10: 9,87%${tenorYears > 10 ? ` → Thn 11–${tenorYears}: Counter Rate ${formatRate(cr)}` : ''}.</div>`;
+          if (tenorYears > 10) timelineHtml += `<div class="text-blue-800 font-medium">✓ Diperbolehkan: Tahun 1–10 menggunakan bunga Berjenjang, lalu Tahun 11–${tenorYears} otomatis masuk Counter Rate (Floating).</div>`;
+          rateFn = (m) => m <= 12 ? 0.0377 : m <= 36 ? 0.0577 : m <= 72 ? 0.0787 : m <= 120 ? 0.0987 : cr;
+        } else if (sc === 'berjenjang_15') {
+          schemeLabel = 'KPP Exclusive Berjenjang 15 Thn';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1: 3,77% → Thn 2–3: 5,77% → Thn 4–7: 8,17% → Thn 8–15: 10,71%.</div>`;
+          rateFn = (m) => m <= 12 ? 0.0377 : m <= 36 ? 0.0577 : m <= 84 ? 0.0817 : 0.1071;
+        } else if (sc === 'fix1_317') {
+          schemeLabel = 'KPP Exclusive Fix 1 Thn (3,17%) → Counter';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1: Fixed 3,17% → Thn 2–${tenorYears}: Counter Rate ${formatRate(cr)} (Syarat min. tenor 3 thn).</div>`;
+          rateFn = (m) => m <= 12 ? 0.0317 : cr;
+        } else if (sc === 'fix3_357') {
+          schemeLabel = 'KPP Exclusive Fix 3 Thn (3,57%) → Counter';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–3: Fixed 3,57% → Thn 4–${tenorYears}: Counter Rate ${formatRate(cr)} (Min. tenor 10 thn).</div>`;
+          rateFn = (m) => m <= 36 ? 0.0357 : cr;
+        } else if (sc === 'fix3_617') {
+          schemeLabel = 'KPP Exclusive Fix 3 Thn (6,17%) → Counter';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–3: Fixed 6,17% → Thn 4–${tenorYears}: Counter Rate ${formatRate(cr)} (Min. tenor 5 thn).</div>`;
+          rateFn = (m) => m <= 36 ? 0.0617 : cr;
+        } else if (sc === 'fix5_557') {
+          schemeLabel = 'KPP Exclusive Fix 5 Thn (5,57%) → Counter';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–5: Fixed 5,57% → Thn 6–${tenorYears}: Counter Rate ${formatRate(cr)} (Min. tenor 10 thn).</div>`;
+          rateFn = (m) => m <= 60 ? 0.0557 : cr;
+        } else {
+          schemeLabel = 'BRI Reguler (9,25% Fix 3 Thn → 12,75% Float)';
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–3: Fixed 9,25% → Thn 4–${tenorYears}: Floating 12,75%.</div>`;
+          rateFn = (m) => m <= 36 ? 0.0925 : 0.1275;
+        }
+
+        runStandardAnnuity(rateFn);
+      }
+
+      else if (bank === 'bni') {
+        const sc = customScheme || state.bniScheme;
+        provisi = Math.round(plafond * 0.01);
+        admin = state.bniAdminFee;
+        const fixY = sc === 'fix5' ? 5 : 3;
+        const fixR = state.bniFixRate / 100;
+        const floatR = state.bniFloatRate / 100;
+        schemeLabel = `BNI Griya Fix ${fixY} Thn (${formatRate(fixR)}) → SBDK ${formatRate(floatR)}`;
+        timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–${fixY}: Fixed ${formatRate(fixR)} → Thn ${fixY + 1}–${tenorYears}: Floating SBDK ${formatRate(floatR)}.</div>`;
+        runStandardAnnuity((m) => m <= fixY * 12 ? fixR : floatR);
+      }
+
+      else if (bank === 'bsi') {
+        const sc = customScheme || state.bsiScheme;
+        provisi = 0;
+        admin = 500000;
+        appraisal = 0;
+        if (sc === 'murabahah') {
+          const r = state.bsiSingleMargin / 100;
+          schemeLabel = `BSI Murabahah Single Margin (${formatRate(r)} Pasti)`;
+          timelineHtml = `<div><strong>Alur Margin:</strong> Single Margin pasti <strong>${formatRate(r)}</strong> dari Tahun 1 s.d. Tahun ${tenorYears} (tanpa fluktuasi).</div>`;
+          runStandardAnnuity(() => r);
+        } else {
+          schemeLabel = 'BSI MMQ Berjenjang (4,50% → 10,75%)';
+          timelineHtml = `<div><strong>Alur Margin:</strong> Thn 1: 4,50% → Thn 2–3: 7,25% → Thn 4–6: 9,75%${tenorYears > 6 ? ` → Thn 7–${tenorYears}: 10,75%` : ''}.</div>`;
+          runStandardAnnuity((m) => m <= 12 ? 0.045 : m <= 36 ? 0.0725 : m <= 72 ? 0.0975 : 0.1075);
+        }
+      }
+
+      else if (bank === 'maybank') {
+        const sc = customScheme || state.maybankScheme;
+        provisi = Math.round(plafond * 0.01);
+        admin = Math.max(500000, Math.round(plafond * 0.001));
+        appraisal = plafond < 1000000000 ? 750000 : 1000000;
+
+        if (sc === 'akubisa') {
+          isAkubisa = true;
+          const fixR = state.maybankAkubisaFix / 100;
+          const floatR = state.maybankAkubisaFloat / 100;
+          schemeLabel = `Maybank Akubisa (Thn 1–5 Bunga Saja ${formatRate(fixR)} → Thn 6+ ${formatRate(floatR)})`;
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–5: <strong>Bayar Bunga Saja</strong> (${formatRate(fixR)}, pokok Rp 0) → Thn 6–${tenorYears}: Anuitas Normal (${formatRate(floatR)}).</div>`;
+
+          let pmtAfter5 = 0;
+          for (let m = 1; m <= totalMonths; m++) {
+            if (m <= 60) {
+              const interest = balance * (fixR / 12);
+              totalInterest += interest;
+              totalPaid += interest;
+              rows.push({ month: m, year: Math.ceil(m / 12), rate: fixR, installment: interest, principal: 0, interest, balance });
+            } else {
+              if (m === 61) pmtAfter5 = calculatePMT(balance, floatR, totalMonths - 60);
+              const interest = balance * (floatR / 12);
+              let principalPaid = pmtAfter5 - interest;
+              let actualPmt = pmtAfter5;
+              if (m === totalMonths) { principalPaid = balance; actualPmt = principalPaid + interest; balance = 0; }
+              else { balance = Math.max(0, balance - principalPaid); }
+              totalInterest += interest;
+              totalPaid += actualPmt;
+              rows.push({ month: m, year: Math.ceil(m / 12), rate: floatR, installment: actualPmt, principal: principalPaid, interest, balance });
+            }
+          }
+        } else if (sc === 'bebas_bunga') {
+          isBebasBunga = true;
+          const fixR = state.maybankRegFix / 100;
+          const floatR = state.maybankRegFloat / 100;
+          const offset = state.maybankOffsetBalance * 0.75;
+          schemeLabel = `Maybank Bebas Bunga (Offset 75% Saldo ${formatShortRp(state.maybankOffsetBalance)})`;
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–3: Fixed ${formatRate(fixR)} → Thn 4–${tenorYears}: Floating ${formatRate(floatR)}. Pokok bunga dipotong <strong>${formatShortRp(offset)}</strong> dari saldo tabungan.</div>`;
+
+          let basePmt = 0, currR = -1;
+          for (let m = 1; m <= totalMonths; m++) {
+            const r = m <= 36 ? fixR : floatR;
+            if (r !== currR) { basePmt = calculatePMT(balance, r, totalMonths - m + 1); currR = r; }
+            const normalInt = balance * (r / 12);
+            const effPrincipal = Math.max(0, balance - offset);
+            const actualInt = effPrincipal * (r / 12);
+            totalInterestSaved += (normalInt - actualInt);
+
+            let principalPaid = basePmt - normalInt;
+            let actualPmt = principalPaid + actualInt;
+            if (m === totalMonths) { principalPaid = balance; actualPmt = principalPaid + actualInt; balance = 0; }
+            else { balance = Math.max(0, balance - principalPaid); }
+            totalInterest += actualInt;
+            totalPaid += actualPmt;
+            rows.push({ month: m, year: Math.ceil(m / 12), rate: r, installment: actualPmt, principal: principalPaid, interest: actualInt, balance });
+          }
+        } else {
+          const fixR = state.maybankRegFix / 100;
+          const floatR = state.maybankRegFloat / 100;
+          schemeLabel = `Maybank Reguler (Fix 3 Thn ${formatRate(fixR)} → Float ${formatRate(floatR)})`;
+          timelineHtml = `<div><strong>Alur Bunga:</strong> Thn 1–3: Fixed ${formatRate(fixR)} → Thn 4–${tenorYears}: Floating ${formatRate(floatR)} (Maks. 15 thn).</div>`;
+          runStandardAnnuity((m) => m <= 36 ? fixR : floatR);
+        }
+      }
+
+      function runStandardAnnuity(rateFn) {
+        let currentPmt = 0, currentRate = -1;
+        for (let m = 1; m <= totalMonths; m++) {
+          const r = rateFn(m);
+          if (r !== currentRate) {
+            currentPmt = calculatePMT(balance, r, totalMonths - m + 1);
+            currentRate = r;
+          }
+          const interest = balance * (r / 12);
+          let principalPaid = currentPmt - interest;
+          let actualPmt = currentPmt;
+          if (m === totalMonths) {
+            principalPaid = balance;
+            actualPmt = principalPaid + interest;
+            balance = 0;
+          } else {
+            balance = Math.max(0, balance - principalPaid);
+          }
+          totalInterest += interest;
+          totalPaid += actualPmt;
+          rows.push({ month: m, year: Math.ceil(m / 12), rate: r, installment: actualPmt, principal: principalPaid, interest, balance });
+        }
+      }
+
+      const totalBankFees = provisi + admin + appraisal;
+      const yr1Monthly = rows[0] ? rows[0].installment : 0;
+      const peakMonthly = rows.reduce((max, r) => Math.max(max, r.installment), 0);
+      const peakRow = rows.find(r => r.installment === peakMonthly) || rows[0];
+
+      return {
+        bank, schemeLabel, timelineHtml,
+        provisi, admin, appraisal, totalBankFees,
+        yr1Monthly, peakMonthly,
+        yr1Rate: rows[0] ? rows[0].rate : 0,
+        peakYear: peakRow ? peakRow.year : 1,
+        peakRate: peakRow ? peakRow.rate : 0,
+        totalInterest, totalPaid, totalInterestSaved,
+        isAkubisa, isBebasBunga, rows
+      };
+    }
+
+    // 11. RENDER KONTROL SUB-SKEMA PER BANK
+    function renderSubSchemeControls() {
+      const container = document.getElementById('bank-subscheme-controls');
+      if (state.bank === 'compare') {
+        container.innerHTML = `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">Mode Komparasi otomatis memilih skema representatif yang valid untuk tiap bank sesuai tenor (5–15 tahun) yang dipilih di sebelah kanan.</div>`;
+        return;
+      }
+
+      if (state.bank === 'bri') {
+        const needsCounter = !['fixed_all', 'berjenjang_15', 'reguler'].includes(state.briScheme);
+        container.innerHTML = `
+          <select id="ctrl-bri-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+            <option value="fixed_all" ${state.briScheme === 'fixed_all' ? 'selected' : ''}>KPP Exclusive — Fixed All Tenor (7,25%–8,00%)</option>
+            <option value="berjenjang_10" ${state.briScheme === 'berjenjang_10' ? 'selected' : ''}>KPP Exclusive — Berjenjang 10 Thn (Min. 10 Thn)</option>
+            <option value="berjenjang_15" ${state.briScheme === 'berjenjang_15' ? 'selected' : ''}>KPP Exclusive — Berjenjang 15 Thn (Khusus 15 Thn)</option>
+            <option value="fix1_317" ${state.briScheme === 'fix1_317' ? 'selected' : ''}>KPP Exclusive — Fixed 1 Thn (3,17%) → Counter</option>
+            <option value="fix3_357" ${state.briScheme === 'fix3_357' ? 'selected' : ''}>KPP Exclusive — Fixed 3 Thn (3,57%) → Counter (Min. 10 Thn)</option>
+            <option value="fix3_617" ${state.briScheme === 'fix3_617' ? 'selected' : ''}>KPP Exclusive — Fixed 3 Thn (6,17%) → Counter (Min. 5 Thn)</option>
+            <option value="fix5_557" ${state.briScheme === 'fix5_557' ? 'selected' : ''}>KPP Exclusive — Fixed 5 Thn (5,57%) → Counter (Min. 10 Thn)</option>
+            <option value="reguler" ${state.briScheme === 'reguler' ? 'selected' : ''}>BRI Reguler Non-Promo (9,25% → 12,75%)</option>
+          </select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer">
+              <input type="checkbox" id="ctrl-bri-free-provisi" ${state.briFreeProvisi ? 'checked' : ''} class="w-4 h-4 rounded accent-blue-600" />
+              <span class="text-xs font-semibold text-slate-700">Promo Bebas Provisi (0%)</span>
+            </label>
+            ${needsCounter ? `
+              <div class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50">
+                <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                  <span>Counter Rate (Floating)</span>
+                  <span class="text-blue-700">${state.briCounterRate.toFixed(2)}%</span>
+                </div>
+                <input type="range" id="ctrl-bri-counter" min="11" max="14" step="0.25" value="${state.briCounterRate}" class="w-full" />
+              </div>
+            ` : ''}
+          </div>
+        `;
+        document.getElementById('ctrl-bri-scheme').addEventListener('change', (e) => {
+          state.briScheme = e.target.value;
+          enforceConstraints(true);
+          renderAll();
+        });
+        document.getElementById('ctrl-bri-free-provisi').addEventListener('change', (e) => {
+          state.briFreeProvisi = e.target.checked;
+          renderAll();
+        });
+        if (needsCounter) {
+          document.getElementById('ctrl-bri-counter').addEventListener('input', (e) => {
+            state.briCounterRate = Number(e.target.value);
+            renderAll();
+          });
+        }
+      }
+
+      else if (state.bank === 'bni') {
+        container.innerHTML = `
+          <select id="ctrl-bni-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+            <option value="fix3" ${state.bniScheme === 'fix3' ? 'selected' : ''}>BNI Griya — Fixed 3 Thn → Floating SBDK (Min. 5 Thn)</option>
+            <option value="fix5" ${state.bniScheme === 'fix5' ? 'selected' : ''}>BNI Griya — Fixed 5 Thn → Floating SBDK (Min. 10 Thn)</option>
+          </select>
+          <div class="grid grid-cols-3 gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Fixed</span><span class="text-orange-700">${state.bniFixRate.toFixed(2)}%</span></div>
+              <input type="range" id="ctrl-bni-fix" min="3.5" max="8.5" step="0.25" value="${state.bniFixRate}" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>SBDK</span><span class="text-navy-800">${state.bniFloatRate.toFixed(2)}%</span></div>
+              <input type="range" id="ctrl-bni-float" min="7.5" max="12.5" step="0.25" value="${state.bniFloatRate}" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600"><span>Admin</span><span class="text-navy-800">${formatShortRp(state.bniAdminFee)}</span></div>
+              <input type="range" id="ctrl-bni-admin" min="750000" max="2500000" step="250000" value="${state.bniAdminFee}" class="w-full" />
+            </div>
+          </div>
+        `;
+        document.getElementById('ctrl-bni-scheme').addEventListener('change', (e) => {
+          state.bniScheme = e.target.value;
+          state.bniFixRate = state.bniScheme === 'fix5' ? 6.50 : 5.50;
+          enforceConstraints(true);
+          renderAll();
+        });
+        document.getElementById('ctrl-bni-fix').addEventListener('input', (e) => { state.bniFixRate = Number(e.target.value); renderAll(); });
+        document.getElementById('ctrl-bni-float').addEventListener('input', (e) => { state.bniFloatRate = Number(e.target.value); renderAll(); });
+        document.getElementById('ctrl-bni-admin').addEventListener('input', (e) => { state.bniAdminFee = Number(e.target.value); renderAll(); });
+      }
+
+      else if (state.bank === 'bsi') {
+        container.innerHTML = `
+          <select id="ctrl-bsi-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+            <option value="mmq" ${state.bsiScheme === 'mmq' ? 'selected' : ''}>MMQ Berjenjang / Step-Up (4,50% → 10,75%)</option>
+            <option value="murabahah" ${state.bsiScheme === 'murabahah' ? 'selected' : ''}>Murabahah Single Margin / Pasti (Default 9,00%)</option>
+          </select>
+          ${state.bsiScheme === 'murabahah' ? `
+            <div class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                <span>Margin Pasti (Setara Anuitas p.a.)</span>
+                <span class="text-emerald-700">${state.bsiSingleMargin.toFixed(2)}%</span>
+              </div>
+              <input type="range" id="ctrl-bsi-margin" min="7" max="10.5" step="0.25" value="${state.bsiSingleMargin}" class="w-full" />
+            </div>
+          ` : `
+            <div class="px-3 py-2 rounded-xl border border-emerald-200 bg-emerald-50 text-[11px] text-emerald-800 font-medium">
+              ✓ Bebas Provisi (Rp 0), Bebas Appraisal (< Rp 5 M), & bebas denda keterlambatan.
+            </div>
+          `}
+        `;
+        document.getElementById('ctrl-bsi-scheme').addEventListener('change', (e) => {
+          state.bsiScheme = e.target.value;
+          enforceConstraints(true);
+          renderAll();
+        });
+        if (state.bsiScheme === 'murabahah') {
+          document.getElementById('ctrl-bsi-margin').addEventListener('input', (e) => { state.bsiSingleMargin = Number(e.target.value); renderAll(); });
+        }
+      }
+
+      else if (state.bank === 'maybank') {
+        container.innerHTML = `
+          <select id="ctrl-maybank-scheme" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-navy-800">
+            <option value="akubisa" ${state.maybankScheme === 'akubisa' ? 'selected' : ''}>KPR Akubisa (5 Thn Bunga Saja • Min. 10 Thn, DP Min. 5%)</option>
+            <option value="bebas_bunga" ${state.maybankScheme === 'bebas_bunga' ? 'selected' : ''}>KPR Bebas Bunga (Offset 75% Saldo • Maks. 15 Thn)</option>
+            <option value="reguler" ${state.maybankScheme === 'reguler' ? 'selected' : ''}>KPR Reguler (Fix 3 Thn → Float • Maks. 15 Thn)</option>
+          </select>
+          ${state.maybankScheme === 'bebas_bunga' ? `
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+              <div class="flex justify-between text-xs font-bold text-amber-900">
+                <span>Saldo Tabungan Terhubung (Maks. 7 Rek.)</span>
+                <span>${formatRp(state.maybankOffsetBalance)}</span>
+              </div>
+              <input type="range" id="ctrl-mb-offset" min="0" max="1000000000" step="25000000" value="${state.maybankOffsetBalance}" class="w-full" />
+              <div class="text-[11px] text-amber-800">75% saldo (<strong>${formatRp(state.maybankOffsetBalance * 0.75)}</strong>) mengurangi pokok perhitungan bunga bulanan.</div>
+            </div>
+          ` : `
+            <div class="grid grid-cols-2 gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                  <span>${state.maybankScheme === 'akubisa' ? 'Bunga Thn 1–5' : 'Fixed 3 Thn'}</span>
+                  <span class="text-amber-700">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFix : state.maybankRegFix).toFixed(2)}%</span>
+                </div>
+                <input type="range" id="ctrl-mb-fix" min="4.5" max="9.5" step="0.25" value="${state.maybankScheme === 'akubisa' ? state.maybankAkubisaFix : state.maybankRegFix}" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] font-semibold text-slate-600">
+                  <span>${state.maybankScheme === 'akubisa' ? 'Anuitas Thn 6+' : 'Floating'}</span>
+                  <span class="text-navy-800">${(state.maybankScheme === 'akubisa' ? state.maybankAkubisaFloat : state.maybankRegFloat).toFixed(2)}%</span>
+                </div>
+                <input type="range" id="ctrl-mb-float" min="8.5" max="13" step="0.25" value="${state.maybankScheme === 'akubisa' ? state.maybankAkubisaFloat : state.maybankRegFloat}" class="w-full" />
+              </div>
+            </div>
+          `}
+        `;
+        document.getElementById('ctrl-maybank-scheme').addEventListener('change', (e) => {
+          state.maybankScheme = e.target.value;
+          enforceConstraints(true);
+          renderAll();
+        });
+        if (state.maybankScheme === 'bebas_bunga') {
+          document.getElementById('ctrl-mb-offset').addEventListener('input', (e) => { state.maybankOffsetBalance = Number(e.target.value); renderAll(); });
+        } else {
+          document.getElementById('ctrl-mb-fix').addEventListener('input', (e) => {
+            if (state.maybankScheme === 'akubisa') state.maybankAkubisaFix = Number(e.target.value);
+            else state.maybankRegFix = Number(e.target.value);
+            renderAll();
+          });
+          document.getElementById('ctrl-mb-float').addEventListener('input', (e) => {
+            if (state.maybankScheme === 'akubisa') state.maybankAkubisaFloat = Number(e.target.value);
+            else state.maybankRegFloat = Number(e.target.value);
+            renderAll();
+          });
+        }
+      }
+    }
+
+    // 12. UPDATE STYLE KONTROL & TOMBOL TENOR
+    function updateControlStyles() {
+      const theme = BANK_THEME[state.bank];
+
+      // Unit buttons
+      document.querySelectorAll('.unit-btn').forEach(btn => {
+        const active = btn.dataset.unit === state.unitId;
+        const check = btn.querySelector('.unit-check');
+        if (active) {
+          btn.className = `unit-btn text-left p-3.5 rounded-xl border-2 ${theme.border} ${theme.bgSoft} text-navy-900 transition cursor-pointer`;
+          check.className = 'unit-check w-4 h-4 rounded-full bg-navy-800 text-white flex items-center justify-center';
+          check.innerHTML = '<svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
+        } else {
+          btn.className = 'unit-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 transition cursor-pointer';
+          check.className = 'unit-check w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center';
+          check.innerHTML = '';
+        }
+      });
+
+      // DP buttons
+      document.querySelectorAll('.dp-btn').forEach(btn => {
+        const active = btn.dataset.dp === state.dpMode;
+        btn.className = active
+          ? 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer'
+          : 'dp-btn py-2.5 px-1 rounded-lg text-[11px] sm:text-xs font-medium text-slate-500 hover:text-slate-800 transition cursor-pointer';
+      });
+
+      // Bank buttons with bank-specific accent colors
+      document.querySelectorAll('.bank-btn').forEach(btn => {
+        const b = btn.dataset.bank;
+        const active = b === state.bank;
+        const bt = BANK_THEME[b];
+        if (active) {
+          btn.className = b === 'compare'
+            ? 'bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 border-navy-800 bg-navy-800 text-white text-left transition cursor-pointer'
+            : `bank-btn p-3 rounded-xl border-2 ${bt.border} ${bt.bgSoft} ${bt.text} text-left transition cursor-pointer`;
+        } else {
+          btn.className = b === 'compare'
+            ? 'bank-btn col-span-2 sm:col-span-1 p-3 rounded-xl border-2 border-slate-200 bg-slate-50 hover:border-slate-300 text-navy-800 text-left transition cursor-pointer'
+            : 'bank-btn p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-slate-600 text-left transition cursor-pointer';
+        }
+      });
+
+      // Tenor buttons with strict validation & reason label
+      const { min, max } = getSchemeTenorBounds(state.bank, getActiveScheme());
+      document.getElementById('tenor-range-badge').textContent = min === max ? `Khusus ${min} Thn` : `Valid: ${min}–${max} Thn`;
+
+      document.querySelectorAll('.tenor-btn').forEach(btn => {
+        const t = Number(btn.dataset.tenor);
+        const disabled = t < min || t > max;
+        btn.disabled = disabled;
+        if (disabled) {
+          const reason = t < min ? `Min. ${min} thn` : `Maks. ${max} thn`;
+          btn.title = `Tidak tersedia (${reason})`;
+          btn.className = 'tenor-btn py-2.5 px-2 rounded-xl border border-slate-100 bg-slate-50 text-slate-300 cursor-not-allowed text-center';
+          btn.innerHTML = `<div class="text-xs font-semibold">${t} Tahun</div><div class="text-[10px] leading-tight mt-0.5">${reason}</div>`;
+        } else if (t === state.tenorYears) {
+          btn.title = `${t} Tahun`;
+          btn.className = `tenor-btn py-2.5 px-2 rounded-xl border-2 ${theme.border} ${theme.bgSoft} ${theme.text} text-center cursor-pointer shadow-sm`;
+          btn.innerHTML = `<div class="text-xs font-extrabold">${t} Tahun</div><div class="text-[10px] font-semibold opacity-80 mt-0.5">${t * 12} bulan</div>`;
+        } else {
+          btn.title = `${t} Tahun`;
+          btn.className = 'tenor-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white hover:border-slate-300 text-slate-700 text-center cursor-pointer';
+          btn.innerHTML = `<div class="text-xs font-bold">${t} Tahun</div><div class="text-[10px] text-slate-400 mt-0.5">${t * 12} bulan</div>`;
+        }
+      });
+
+      // Table view tabs
+      const btnY = document.getElementById('btn-table-yearly');
+      const btnM = document.getElementById('btn-table-monthly');
+      const yf = document.getElementById('year-filter');
+      if (state.tableView === 'yearly') {
+        btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer';
+        btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        yf.classList.add('hidden');
+      } else {
+        btnM.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-navy-800 shadow-sm transition cursor-pointer';
+        btnY.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:text-slate-800 transition cursor-pointer';
+        yf.classList.remove('hidden');
+      }
+    }
+
+    // 13. RENDER SEMUA
+    function renderAll() {
+      enforceConstraints(false);
+      updateControlStyles();
+      renderSubSchemeControls();
+
+      const { unit, totalUpfrontDP, plafond, dpDesc } = getFinancingBase();
+      const theme = BANK_THEME[state.bank];
+
+      document.getElementById('dp-plafon-preview').textContent = `Plafon: ${formatShortRp(plafond)}`;
+      document.getElementById('dp-helper-text').textContent = dpDesc;
+
+      const singleView = document.getElementById('single-bank-view');
+      const compareView = document.getElementById('compare-banks-view');
+      const timelineBox = document.getElementById('timeline-info-box');
+
+      if (state.bank === 'compare') {
+        singleView.classList.add('hidden');
+        compareView.classList.remove('hidden');
+        timelineBox.className = 'mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600';
+        timelineBox.innerHTML = `<strong>Mode Komparasi Tenor ${state.tenorYears} Tahun:</strong> Membandingkan skema unggulan yang valid dari BRI, BNI, BSI, dan Maybank secara bersamaan.`;
+        document.getElementById('print-selection-summary').textContent =
+          `Komparasi 4 Bank • ${unit.name} • Tenor ${state.tenorYears} Thn • Plafon ${formatRp(plafond)}`;
+        renderCompare4Banks(unit, totalUpfrontDP, plafond);
+      } else {
+        compareView.classList.add('hidden');
+        singleView.classList.remove('hidden');
+
+        const sim = simulateBank(state.bank, plafond, state.tenorYears);
+        const totalDanaAwal = totalUpfrontDP + sim.totalBankFees;
+        const grandTotal = totalDanaAwal + sim.totalPaid;
+        const diffCash = grandTotal - unit.cashPrice;
+
+        // Timeline Box
+        timelineBox.className = `mt-3 rounded-xl border ${theme.border} ${theme.bgSoft} p-3 text-xs text-slate-800 space-y-1`;
+        timelineBox.innerHTML = sim.timelineHtml;
+
+        // KPI Cards
+        document.getElementById('kpi-card-1').className = `bg-white rounded-2xl border-2 ${theme.border} p-4 shadow-sm print-shadow-none print-break-inside-avoid`;
+        const kpi1Val = document.getElementById('kpi-yr1');
+        kpi1Val.className = `text-xl font-extrabold mt-1.5 ${theme.text}`;
+        kpi1Val.textContent = formatRp(sim.yr1Monthly);
+        document.getElementById('kpi-yr1-sub').textContent =
+          sim.isAkubisa ? `Hanya bunga (${formatRate(sim.yr1Rate)}) Thn 1–5` : `Rate awal ${formatRate(sim.yr1Rate)}`;
+
+        document.getElementById('kpi-peak').textContent = formatRp(sim.peakMonthly);
+        document.getElementById('kpi-peak-sub').textContent = `Thn ke-${sim.peakYear} (${formatRate(sim.peakRate)})`;
+
+        document.getElementById('kpi-upfront').textContent = formatRp(totalDanaAwal);
+        document.getElementById('kpi-upfront-sub').textContent = `UM ${formatShortRp(totalUpfrontDP)} + Bank ${formatShortRp(sim.totalBankFees)}`;
+
+        document.getElementById('kpi-total-interest').textContent = formatRp(sim.totalInterest);
+        document.getElementById('kpi-interest-sub').textContent = `${((sim.totalInterest / plafond) * 100).toFixed(1)}% dari plafon`;
+
+        document.getElementById('kpi-grand-total').textContent = formatRp(grandTotal);
+        document.getElementById('kpi-vs-cash').textContent = `+${formatShortRp(diffCash)} vs Cash (${formatShortRp(unit.cashPrice)})`;
+
+        document.getElementById('print-selection-summary').textContent =
+          `${BANK_INFO[state.bank].name} (${sim.schemeLabel}) • ${unit.name} • Tenor ${state.tenorYears} Thn • Plafon ${formatRp(plafond)}`;
+
+        // Special Banner
+        const banner = document.getElementById('special-highlight-banner');
+        if (sim.isBebasBunga) {
+          banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex items-start gap-3 print-break-inside-avoid text-xs sm:text-sm';
+          banner.innerHTML = `<i data-lucide="sparkles" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i><div><strong>Penghematan KPR Bebas Bunga:</strong> Dengan saldo terhubung ${formatRp(state.maybankOffsetBalance)} (75% = ${formatRp(state.maybankOffsetBalance * 0.75)}), total bunga yang dihemat mencapai <strong class="text-emerald-700">${formatRp(sim.totalInterestSaved)}</strong> sepanjang tenor!</div>`;
+        } else if (sim.isAkubisa) {
+          banner.className = 'rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-900 flex items-start gap-3 print-break-inside-avoid text-xs sm:text-sm';
+          banner.innerHTML = `<i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i><div><strong>Catatan KPR Akubisa:</strong> Tahun 1–5 hanya membayar bunga (pokok utang tetap ${formatRp(plafond)}). Mulai Tahun ke-6 cicilan naik menjadi <strong>${formatRp(sim.peakMonthly)}/bln</strong> untuk melunasi pokok & bunga di sisa tenor.</div>`;
+        } else {
+          banner.className = 'hidden';
+        }
+
+        // Fee Breakdown
+        document.getElementById('fee-breakdown-list').innerHTML = `
+          <div class="flex justify-between"><span class="text-slate-500">Harga KPA Unit</span><span class="font-semibold">${formatRp(unit.kpaPrice)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Uang Muka (BF + DP)</span><span class="font-semibold text-emerald-700">${formatRp(totalUpfrontDP)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Plafon Pinjaman</span><span class="font-bold text-navy-800">${formatRp(plafond)}</span></div>
+          <div class="border-t border-slate-100 my-1"></div>
+          <div class="flex justify-between"><span class="text-slate-500">Biaya Provisi</span><span class="font-semibold">${sim.provisi === 0 ? '<span class="text-emerald-600">Gratis (Rp 0)</span>' : formatRp(sim.provisi)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Biaya Administrasi</span><span class="font-semibold">${formatRp(sim.admin)}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Biaya Appraisal</span><span class="font-semibold">${sim.appraisal === 0 ? '<span class="text-emerald-600">Gratis / Termasuk</span>' : formatRp(sim.appraisal)}</span></div>
+          <div class="flex justify-between pt-2 border-t border-slate-200 font-bold text-navy-800"><span>Total Dana Awal</span><span>${formatRp(totalDanaAwal)}</span></div>
+        `;
+        document.getElementById('brochure-ref-box').innerHTML = `<strong>Referensi Brosur Sales (${unit.shortName}):</strong><br/>${unit.brochureRef}`;
+
+        // Bank Regs
+        const info = BANK_INFO[state.bank];
+        document.getElementById('reg-bank-title').textContent = info.name;
+        document.getElementById('reg-bank-grid').innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Batas Tenor & DP</div><div class="text-slate-600">Maks. ${info.maxTenor} tahun (batas apartemen) • ${info.dpNote}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Syarat Usia Debitur</div><div class="text-slate-600">${info.usia}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-bold text-navy-800 mb-1">Persyaratan & Rasio Utang</div><div class="text-slate-600">${info.syarat}</div></div>
+          <div class="p-3 rounded-xl ${theme.bgSoft} border ${theme.border}/30"><div class="font-bold ${theme.text} mb-1">Keunggulan Produk</div><div class="text-slate-700">${info.keunggulan}</div></div>
+        `;
+
+        renderSingleCharts(unit, totalUpfrontDP, plafond, sim, theme.hex);
+        renderAmortizationTable(sim);
+      }
+
+      lucide.createIcons();
+    }
+
+    // 14. GRAFIK SINGLE BANK
+    function renderSingleCharts(unit, totalUpfrontDP, plafond, sim, accentHex) {
+      const labels = Array.from({ length: state.tenorYears }, (_, i) => `Th ${i + 1}`);
+      const monthlyData = Array.from({ length: state.tenorYears }, (_, y) => Math.round(sim.rows[y * 12].installment));
+
+      const ctx1 = document.getElementById('monthlyChart').getContext('2d');
+      if (monthlyChartInstance) monthlyChartInstance.destroy();
+      monthlyChartInstance = new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: sim.schemeLabel,
+            data: monthlyData,
+            borderColor: accentHex,
+            backgroundColor: accentHex + '1a',
+            borderWidth: 3,
+            stepped: true,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: accentHex
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 } } },
+            tooltip: { callbacks: { label: c => `Cicilan: ${formatRp(c.raw)} / bln` } }
+          },
+          scales: {
+            y: { ticks: { callback: v => formatShortRp(v), font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const ctx2 = document.getElementById('totalCostChart').getContext('2d');
+      if (totalCostChartInstance) totalCostChartInstance.destroy();
+      totalCostChartInstance = new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: ['Harga Cash', `KPA ${state.bank.toUpperCase()} (${state.tenorYears} Thn)`],
+          datasets: [
+            { label: 'Cash / Uang Muka + Biaya Bank', data: [unit.cashPrice, totalUpfrontDP + sim.totalBankFees], backgroundColor: '#059669', borderRadius: 4 },
+            { label: 'Pokok Pinjaman', data: [0, plafond], backgroundColor: '#102a43', borderRadius: 4 },
+            { label: 'Total Bunga', data: [0, Math.round(sim.totalInterest)], backgroundColor: '#f43f5e', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 11 } } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatRp(c.raw)}` } }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false } },
+            y: { stacked: true, ticks: { callback: v => formatShortRp(v), font: { size: 11 } }, grid: { color: '#f1f5f9' } }
+          }
+        }
+      });
+    }
+
+    // 15. TABEL AMORTISASI
+    function renderAmortizationTable(sim) {
+      const thead = document.getElementById('amort-thead-row');
+      const tbody = document.getElementById('amortization-tbody');
+      const yf = document.getElementById('year-filter');
+
+      let opts = `<option value="all">Semua Tahun (1–${state.tenorYears})</option>`;
+      for (let y = 1; y <= state.tenorYears; y++) opts += `<option value="${y}">Tahun ke-${y}</option>`;
+      yf.innerHTML = opts;
+      if (state.tableYearFilter !== 'all' && Number(state.tableYearFilter) > state.tenorYears) state.tableYearFilter = '1';
+      yf.value = state.tableYearFilter;
+
+      if (state.tableView === 'yearly') {
+        thead.innerHTML = `
+          <th class="py-3 px-4">Tahun</th>
+          <th class="py-3 px-4 text-center">Rate</th>
+          <th class="py-3 px-4 text-right">Angsuran / Bln</th>
+          <th class="py-3 px-4 text-right">Total Pokok (1 Thn)</th>
+          <th class="py-3 px-4 text-right">Total Bunga (1 Thn)</th>
+          <th class="py-3 px-4 text-right">Sisa Pinjaman Akhir Thn</th>
+        `;
+        const rowsHtml = [];
+        for (let y = 1; y <= state.tenorYears; y++) {
+          const sl = sim.rows.filter(r => r.year === y);
+          const sumP = sl.reduce((a, b) => a + b.principal, 0);
+          const sumI = sl.reduce((a, b) => a + b.interest, 0);
+          rowsHtml.push(`
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-2.5 px-4 font-bold text-navy-800">Tahun ${y}</td>
+              <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold">${formatRate(sl[0].rate)}</span></td>
+              <td class="py-2.5 px-4 text-right font-bold text-navy-800">${formatRp(sl[0].installment)}</td>
+              <td class="py-2.5 px-4 text-right text-slate-700">${formatRp(sumP)}</td>
+              <td class="py-2.5 px-4 text-right text-rose-600">${formatRp(sumI)}</td>
+              <td class="py-2.5 px-4 text-right font-semibold text-slate-600">${formatRp(sl[sl.length - 1].balance)}</td>
+            </tr>
+          `);
+        }
+        tbody.innerHTML = rowsHtml.join('');
+      } else {
+        thead.innerHTML = `
+          <th class="py-3 px-4">Bln</th>
+          <th class="py-3 px-4">Thn</th>
+          <th class="py-3 px-4 text-center">Rate</th>
+          <th class="py-3 px-4 text-right">Angsuran</th>
+          <th class="py-3 px-4 text-right">Pokok</th>
+          <th class="py-3 px-4 text-right">Bunga</th>
+          <th class="py-3 px-4 text-right">Sisa Pinjaman</th>
+        `;
+        const filtered = state.tableYearFilter === 'all' ? sim.rows : sim.rows.filter(r => r.year === Number(state.tableYearFilter));
+        tbody.innerHTML = filtered.map(r => `
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-2.5 px-4 font-semibold text-slate-700">${r.month}</td>
+            <td class="py-2.5 px-4 text-slate-500">Th ${r.year}</td>
+            <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded bg-slate-100 text-[11px] font-bold">${formatRate(r.rate)}</span></td>
+            <td class="py-2.5 px-4 text-right font-bold text-navy-800">${formatRp(r.installment)}</td>
+            <td class="py-2.5 px-4 text-right text-slate-700">${formatRp(r.principal)}</td>
+            <td class="py-2.5 px-4 text-right text-rose-600">${formatRp(r.interest)}</td>
+            <td class="py-2.5 px-4 text-right font-medium text-slate-600">${formatRp(r.balance)}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // 16. TAB BANDINGKAN 4 BANK (MAKS 15 TAHUN)
+    function renderCompare4Banks(unit, totalUpfrontDP, plafond) {
+      const t = state.tenorYears;
+      document.getElementById('compare-subtitle').textContent =
+        `${unit.name} • Tenor ${t} Tahun (${t * 12} Bulan) • Plafon ${formatRp(plafond)} • Uang Muka ${formatRp(totalUpfrontDP)}`;
+
+      // Tentukan skema representatif yang valid per bank (maks 15 thn)
+      const specs = [
+        { bank: 'bri',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: t >= 15 ? 'berjenjang_15' : t >= 10 ? 'berjenjang_10' : 'fixed_all' },
+        { bank: 'bni',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: 'fix3' },
+        { bank: 'bsi',     available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: 'mmq' },
+        { bank: 'maybank', available: t <= MAX_DEVELOPER_TENOR, maxNote: 'Maks. 15 Thn', scheme: t >= 10 ? 'akubisa' : 'reguler' }
+      ];
+
+      const validSims = specs.filter(s => s.available).map(s => simulateBank(s.bank, plafond, t, s.scheme));
+      const minGrand = Math.min(...validSims.map(r => totalUpfrontDP + r.totalBankFees + r.totalPaid));
+
+      document.getElementById('compare-4banks-tbody').innerHTML = specs.map(s => {
+        const r = validSims.find(x => x.bank === s.bank);
+        const grand = totalUpfrontDP + r.totalBankFees + r.totalPaid;
+        const isCheapest = grand === minGrand;
+        return `
+          <tr class="${isCheapest ? 'bg-emerald-50/60' : 'hover:bg-slate-50'}">
+            <td class="py-4 px-4">
+              <div class="font-extrabold text-navy-800 flex items-center gap-2">
+                <span>${r.bank.toUpperCase()}</span>
+                ${isCheapest ? '<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Total Termurah</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">${r.schemeLabel}</div>
+            </td>
+            <td class="py-4 px-4 text-right font-bold text-emerald-700">${formatRp(r.yr1Monthly)}</td>
+            <td class="py-4 px-4 text-right font-semibold text-slate-700">${formatRp(r.peakMonthly)}</td>
+            <td class="py-4 px-4 text-right text-slate-600">${formatRp(r.totalBankFees)}</td>
+            <td class="py-4 px-4 text-right text-rose-600 font-semibold">${formatRp(r.totalInterest)}</td>
+            <td class="py-4 px-4 text-right font-extrabold text-navy-800">${formatRp(grand)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Grafik Komparasi
+      const labels = Array.from({ length: t }, (_, i) => `Th ${i + 1}`);
+      const ctx = document.getElementById('compareChart').getContext('2d');
+      if (compareChartInstance) compareChartInstance.destroy();
+      compareChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: validSims.map(r => ({
+            label: `${r.bank.toUpperCase()} (${r.schemeLabel.split('(')[0].trim()})`,
+            data: Array.from({ length: t }, (_, y) => Math.round(r.rows[y * 12].installment)),
+            borderColor: BANK_THEME[r.bank].hex,
+            backgroundColor: 'transparent',
+            borderWidth: 2.5,
+            stepped: true,
+            pointRadius: 2
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, font: { family: 'Inter', size: 11 } } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatRp(c.raw)}/bln` } }
+          },
+          scales: {
+            y: { ticks: { callback: v => formatShortRp(v), font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // 17. EVENT LISTENERS
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.unitId = btn.dataset.unit; renderAll(); });
+    });
+
+    document.querySelectorAll('.dp-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.dpMode = btn.dataset.dp;
+        enforceConstraints(true);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.bank-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bank = btn.dataset.bank;
+        enforceConstraints(true);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll('.tenor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!btn.disabled) { state.tenorYears = Number(btn.dataset.tenor); renderAll(); }
+      });
+    });
+
+    document.getElementById('btn-table-yearly').addEventListener('click', () => { state.tableView = 'yearly'; renderAll(); });
+    document.getElementById('btn-table-monthly').addEventListener('click', () => { state.tableView = 'monthly'; renderAll(); });
+    document.getElementById('year-filter').addEventListener('change', (e) => { state.tableYearFilter = e.target.value; renderAll(); });
+
+    // Accordion Checklist Dokumen
+    document.getElementById('doc-accordion-btn').addEventListener('click', () => {
+      const content = document.getElementById('doc-accordion-content');
+      const icon = document.getElementById('doc-accordion-icon');
+      const isHidden = content.classList.toggle('hidden');
+      icon.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    window.addEventListener('DOMContentLoaded', () => { renderAll(); });
+  </script>
+</body>
+</html>
